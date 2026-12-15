@@ -1,0 +1,425 @@
+# Builds bazaddons.com into ./public as a plain static site.
+# Page text comes from _art/cf/build.py, so the site and the CurseForge pages
+# always say the same thing.   python build_site.py
+import datetime
+import html
+import importlib.util
+import json
+import pathlib
+import re
+import shutil
+import subprocess
+
+import markdown
+from PIL import Image
+
+HERE = pathlib.Path(__file__).parent
+ROOT = HERE.parent
+ART = ROOT / "_art"
+OUT = HERE / "public"
+STATIC = HERE / "static"
+SITE = "https://bazaddons.com"
+CF_AUTHOR = "https://www.curseforge.com/members/baz4k/projects"
+GITHUB = "https://github.com/BazAddons"
+
+spec = importlib.util.spec_from_file_location("cfpages", ART / "cf" / "build.py")
+cf = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(cf)
+
+# Screenshots the page text points at on CurseForge, served from the site instead.
+LOCAL_SHOTS = {
+    "https://media.forgecdn.net/attachments/2406/924/wowfm-studio-bar-png.png": ART / "wowfm-images" / "wowfm-studio-bar.png",
+    "https://media.forgecdn.net/attachments/2406/926/wowfm-drawer-png.png": ART / "wowfm-images" / "wowfm-drawer.png",
+    "https://media.forgecdn.net/attachments/2407/21/bazquest-quest-list-png.png": ART / "BazQuest-images" / "bazquest-quest-list.png",
+}
+
+# Old WordPress addresses that no longer have a page.
+OLD_PATHS = ["bazbrokerwidget", "bazcore", "bazflightzoom", "bazmap", "bazmapportals",
+             "baznotificationcenter", "bazwidgetdrawers", "bazwidgets", "libbazwidget"]
+
+SWATCH = {"Green": "#3fbf5f", "Amber": "#f0a830", "Red": "#e0453a", "Blue": "#3d7be0"}
+
+
+# ---------------------------------------------------------------- assets
+
+def save_webp(img, path, w=None, q=88):
+    if w and img.width > w:
+        img = img.resize((w, round(img.height * w / img.width)), Image.LANCZOS)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path, "WEBP", quality=q, method=6)
+    return img.size
+
+
+def accent(icon):
+    """The icon's most saturated common color, for card glows."""
+    small = icon.convert("RGBA").resize((48, 48))
+    best, score = (232, 188, 98), 0
+    counts = {}
+    for r, g, b, a in (small.getpixel((x, y)) for y in range(48) for x in range(48)):
+        if a < 200:
+            continue
+        mx, mn = max(r, g, b), min(r, g, b)
+        if mx < 90 or mx - mn < 60:
+            continue
+        key = (r // 32, g // 32, b // 32)
+        counts.setdefault(key, []).append((r, g, b))
+    for px in counts.values():
+        s = len(px)
+        if s > score:
+            score = s
+            best = tuple(sum(c[i] for c in px) // s for i in range(3))
+    return "#%02x%02x%02x" % best
+
+
+def cut_logo():
+    """The logo on its own transparent background, straight from the source file.
+    Its alpha tops out at 254, so stretch it to full."""
+    src = Image.open(ART / "logo" / "Baz-Addons-v5.png").convert("RGBA")
+    src.putalpha(src.getchannel("A").point(lambda v: min(255, v * 255 // 254)))
+    return src
+
+
+def build_assets():
+    a = OUT / "assets"
+    sizes = {}
+
+    sizes["logo"] = save_webp(cut_logo(), a / "logo.webp", 1100)
+    logo = Image.open(a / "logo.webp")
+    save_webp(logo, a / "logo-sm.webp", 260)
+
+    # Favicon: the B from the logo.
+    b = Image.open(ART / "logo" / "Baz-Addons-v5.png").convert("RGBA").crop((118, 92, 598, 572))
+    b.resize((64, 64), Image.LANCZOS).save(a / "favicon.png")
+    b.resize((180, 180), Image.LANCZOS).save(a / "apple-touch-icon.png")
+
+    accents = {}
+    for name, repo, slug in cf.ADDONS:
+        icon = Image.open(ART / "icons" / "Classic - Transparent" / "400" / f"{name}.png").convert("RGBA")
+        save_webp(icon, a / "icons" / f"{slug}.webp", 256)
+        accents[name] = accent(icon)
+        ban = Image.open(ART / "cf" / "art" / "out" / f"banner-{repo}.png").convert("RGBA")
+        sizes[f"banner-{slug}"] = save_webp(ban, a / "banners" / f"{slug}.webp")
+        ban.save(a / "banners" / f"{slug}.png", optimize=True)   # for link previews
+
+    div = Image.open(ART / "cf" / "art" / "out" / "divider.png").convert("RGBA")
+    g = div.crop((div.width // 2 - 24, 0, div.width // 2 + 24, div.height))
+    g.save(a / "gem.png")
+
+    shots = {}
+    for url, src in LOCAL_SHOTS.items():
+        im = Image.open(src).convert("RGBA")
+        name = src.stem + ".webp"
+        shots[url] = ("/assets/shots/" + name, save_webp(im, a / "shots" / name, 1200))
+    return sizes, accents, shots
+
+
+def releases():
+    info = {}
+    for name, repo, slug in cf.ADDONS:
+        try:
+            out = subprocess.run(
+                ["gh", "api", f"repos/BazAddons/{repo}/releases/latest", "--jq", "[.tag_name,.published_at]"],
+                capture_output=True, text=True, timeout=20)
+            tag, when = json.loads(out.stdout)
+            d = datetime.datetime.fromisoformat(when.replace("Z", "+00:00"))
+            info[name] = (tag, nice_date(d))
+        except Exception:
+            info[name] = None
+    return info
+
+
+def nice_date(d):
+    return f"{d:%B} {d.day}, {d.year}"
+
+
+# ---------------------------------------------------------------- markdown
+
+def body_html(md_text, shots):
+    for url, (local, _) in shots.items():
+        md_text = md_text.replace(url, local)
+    out = markdown.markdown(md_text, extensions=["tables", "toc"],
+                            extension_configs={"toc": {"permalink": False}})
+
+    # Paragraphs that are only an image become screenshots you can open.
+    def shot(m):
+        alt, src = m.group(1), m.group(2)
+        return (f'<figure class="shot reveal"><button class="shot-open" aria-label="Enlarge {alt}">'
+                f'<img src="{src}" alt="{alt}" loading="lazy"></button><figcaption>{alt}</figcaption></figure>')
+    out = re.sub(r'<p><img alt="([^"]*)" src="([^"]*)" ?/?></p>', shot, out)
+
+    # "**102 songs** · **24 shows**" lines become counters.
+    def stats(m):
+        items = re.findall(r"<strong>(\d+) ([^<]+)</strong>", m.group(0))
+        tiles = "".join(f'<div class="stat"><span class="stat-n" data-count="{n}">{n}</span>'
+                        f'<span class="stat-l">{html.escape(l)}</span></div>' for n, l in items)
+        return f'<div class="stats reveal">{tiles}</div>'
+    out = re.sub(r"<p>(<strong>\d+ [^<]+</strong>\s*·\s*)+<strong>\d+ [^<]+</strong></p>", stats, out)
+
+    # Slash commands copy when you click them.
+    out = re.sub(r"<code>(/[^<]+)</code>",
+                 lambda m: f'<button class="cmd" data-copy="{m.group(1)}"><code>{m.group(1)}</code></button>', out)
+
+    # Color names in the cast bar table get a swatch.
+    for word, col in SWATCH.items():
+        out = out.replace(f"<td><strong>{word}</strong></td>",
+                          f'<td><span class="swatch" style="--c:{col}"></span><strong>{word}</strong></td>')
+
+    out = out.replace("<table>", '<div class="table-wrap reveal"><table>').replace("</table>", "</table></div>")
+    out = re.sub(r"<h2 id=", '<h2 class="reveal" id=', out)
+    out = re.sub(r"<p>", '<p class="reveal">', out)
+    return out
+
+
+def toc(body):
+    return re.findall(r'<h2 class="reveal" id="([^"]+)">(.*?)</h2>', body)
+
+
+# ---------------------------------------------------------------- layout
+
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
+         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">')
+
+
+def page(title, desc, path, body, image="/assets/banners/baztip.png", cls=""):
+    url = SITE + path
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}{image}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070a14">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+{FONTS}
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+</head>
+<body class="{cls}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="nav-brand" href="/" aria-label="Baz Addons home"><img src="/assets/logo-sm.webp" alt="" width="104" height="69"></a>
+  <nav class="nav-links">
+    <a href="/#addons">Addons</a>
+    <a href="{CF_AUTHOR}" target="_blank" rel="noopener">CurseForge</a>
+    <a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="foot">
+  <div class="divider" aria-hidden="true"><span></span><img src="/assets/gem.png" alt=""><span></span></div>
+  <img class="foot-logo" src="/assets/logo-sm.webp" alt="Baz Addons" width="130" height="86" loading="lazy">
+  <p class="foot-links"><a href="/#addons">Addons</a><a href="{CF_AUTHOR}" target="_blank" rel="noopener">CurseForge</a><a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a></p>
+  <p class="foot-fine">World of Warcraft is a trademark of Blizzard Entertainment. Baz Addons isn't made by or affiliated with Blizzard.</p>
+</footer>
+<div class="lightbox" hidden><button class="lightbox-close" aria-label="Close">&times;</button><img alt=""></div>
+</body>
+</html>
+"""
+
+
+def divider(extra=""):
+    return f'<div class="divider reveal {extra}" aria-hidden="true"><span></span><img src="/assets/gem.png" alt=""><span></span></div>'
+
+
+def card(name, slug, tagline, col, i, small=False):
+    cls = "card card-sm" if small else "card"
+    return f"""<a class="{cls} reveal" href="/addons/{slug}/" style="--accent:{col};--i:{i}">
+  <span class="card-glare" aria-hidden="true"></span>
+  <img class="card-icon" src="/assets/icons/{slug}.webp" alt="" width="112" height="112" loading="lazy">
+  <span class="card-name">{html.escape(name)}</span>
+  {'' if small else f'<span class="card-tag">{html.escape(tagline)}</span><span class="card-more">Take a look <i aria-hidden="true">&rarr;</i></span>'}
+</a>"""
+
+
+def home(accents, shots):
+    cards = "\n".join(card(n, s, cf.PAGES[n][0], accents[n], i) for i, (n, r, s) in enumerate(cf.ADDONS))
+    studio = shots[next(u for u in shots if "studio-bar" in u)][0]
+    bars = "".join(f'<i style="--d:{(i * 37) % 11 / 10:.1f}s"></i>' for i in range(14))
+    body = f"""
+<section class="hero">
+  <canvas class="embers" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <h1 class="sr-only">Baz Addons</h1>
+    <div class="hero-logo"><img src="/assets/logo.webp" alt="Baz Addons" width="1100" height="733" fetchpriority="high"><span class="shine" aria-hidden="true"></span></div>
+    <p class="hero-lead">World of Warcraft addons that feel like they shipped with the game.</p>
+    <p class="hero-sub">I make them for Retail and WoW Forever. They're free, and all the code is on GitHub.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#addons">See the addons</a>
+      <a class="btn btn-ghost" href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#addons" aria-label="Scroll to the addons"><span></span></a>
+</section>
+
+<section class="addons" id="addons">
+  <h2 class="title reveal">The addons</h2>
+  {divider()}
+  <div class="grid">
+{cards}
+  </div>
+</section>
+
+<section class="spotlight">
+  <div class="spot-text reveal">
+    <p class="eyebrow">Now playing</p>
+    <h2 class="title left">Eight stations. One Azeroth.</h2>
+    <p>WoW FM is a radio you can listen to in game. 102 original songs, 24 talk shows and 16 stories, all from the point of view of people who live in Azeroth. Put it on while you fish, quest or ride across the Barrens.</p>
+    <div class="eq" aria-hidden="true">{bars}</div>
+    <a class="btn btn-gold" href="/addons/wow-fm/">Tune in</a>
+  </div>
+  <div class="spot-art reveal"><img src="{studio}" alt="The WoW FM Studio bar" loading="lazy"></div>
+</section>
+
+<section class="about">
+  {divider()}
+  <h2 class="title reveal">Made to fit in</h2>
+  <p class="reveal">I build every addon out of the game's own frames and art wherever I can, so they look like they belong, and every click does what you'd expect.</p>
+  <p class="reveal">Everything is free and open source under the MIT license. If something breaks or you have an idea, open an issue on the addon's GitHub page and I'll take a look.</p>
+</section>
+"""
+    return page("Baz Addons: World of Warcraft addons for Retail and WoW Forever",
+                "World of Warcraft addons for Retail and WoW Forever that look like part of the game. Free and open source.",
+                "/", body, image="/assets/banners/wow-fm.png", cls="home")
+
+
+def addon_page(name, repo, slug, accents, sizes, shots, rel):
+    tagline, hero, md_body = cf.PAGES[name]
+    md = (hero + "\n\n" if hero else "") + md_body
+    body = body_html(md, shots)
+    contents = toc(body)
+    first = re.sub("<[^>]+>", "", re.search(r"<p[^>]*>(.*?)</p>", body, re.S).group(1))
+    w, h = sizes[f"banner-{slug}"]
+    pills = []
+    if rel.get(name):
+        tag, when = rel[name]
+        pills.append(f'<span class="pill pill-gold">{html.escape(tag)}</span>')
+        pills.append(f'<span class="pill">Updated {html.escape(when)}</span>')
+    pills += ['<span class="pill pill-retail">Retail 12.1.7</span>',
+              '<span class="pill pill-forever">Forever 1.60.1</span>',
+              '<span class="pill">MIT license</span>']
+    toc_html = "".join(f'<a href="#{i}">{t}</a>' for i, t in contents)
+    others = "\n".join(card(n, s, "", accents[n], k, small=True)
+                       for k, (n, r, s) in enumerate([a for a in cf.ADDONS if a[0] != name]))
+    page_body = f"""
+<section class="addon-hero" style="--accent:{accents[name]}">
+  <div class="banner reveal">
+    <img src="/assets/banners/{slug}.webp" alt="{html.escape(name)}. {html.escape(tagline)}" width="{w}" height="{h}" fetchpriority="high">
+    <span class="shine" aria-hidden="true" style="--mask:url(/assets/banners/{slug}.webp)"></span>
+  </div>
+  <div class="pills reveal">{''.join(pills)}</div>
+  <div class="hero-cta reveal">
+    <a class="btn btn-gold" href="{cf.CF}{slug}" target="_blank" rel="noopener">Get it on CurseForge</a>
+    <a class="btn btn-ghost" href="https://github.com/BazAddons/{repo}" target="_blank" rel="noopener">Source on GitHub</a>
+  </div>
+  {divider()}
+</section>
+
+<div class="addon-layout">
+  <article class="prose">
+{body}
+    <p class="issue reveal">Found a bug or have an idea? <a href="https://github.com/BazAddons/{repo}/issues" target="_blank" rel="noopener">Let me know on GitHub.</a></p>
+  </article>
+  <aside class="toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    {toc_html}
+    <a class="btn btn-gold btn-sm" href="{cf.CF}{slug}" target="_blank" rel="noopener">Download</a>
+  </aside>
+</div>
+
+<section class="more">
+  {divider()}
+  <h2 class="title reveal">More from Baz Addons</h2>
+  <div class="grid grid-sm">
+{others}
+  </div>
+</section>
+"""
+    return page(f"{name}: {tagline} | Baz Addons", first[:155], f"/addons/{slug}/",
+                page_body, image=f"/assets/banners/{slug}.png", cls="addon")
+
+
+def not_found():
+    body = f"""
+<section class="lost">
+  <h1 class="title">You've wandered off the map</h1>
+  {divider()}
+  <p>That page isn't here anymore. The addons are all on the home page.</p>
+  <a class="btn btn-gold" href="/#addons">Back to the addons</a>
+</section>"""
+    return page("Page not found | Baz Addons", "That page isn't here anymore.", "/404", body, cls="lost-page")
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    sizes, accents, shots = build_assets()
+    rel = releases()
+    for f in STATIC.iterdir():
+        shutil.copy(f, OUT / f.name)
+
+    (OUT / "index.html").write_text(home(accents, shots), encoding="utf-8")
+    for name, repo, slug in cf.ADDONS:
+        d = OUT / "addons" / slug
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(addon_page(name, repo, slug, accents, sizes, shots, rel), encoding="utf-8")
+    (OUT / "404.html").write_text(not_found(), encoding="utf-8")
+
+    # Cloudflare Pages extras.
+    redirects = [f"/addons/{p}/* / 301" for p in OLD_PATHS] + [f"/addons/{p} / 301" for p in OLD_PATHS]
+    redirects += ["/sample-page/* / 301", "/addons / 301", "/addons/ / 301"]
+    (OUT / "_redirects").write_text("\n".join(redirects) + "\n", encoding="utf-8")
+    (OUT / "_headers").write_text(
+        "/assets/*\n  Cache-Control: public, max-age=604800\n"
+        "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n",
+        encoding="utf-8")
+    urls = ["/"] + [f"/addons/{s}/" for _, _, s in cf.ADDONS]
+    today = datetime.date.today().isoformat()
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
+        + "</urlset>\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    print("built", len(urls), "pages;", "releases:", {k: (v[0] if v else None) for k, v in rel.items()})
+
+
+def make_preview():
+    """A copy of public/ with relative links, so it works from any folder
+    (a private claude.ai artifact, or straight off the disk)."""
+    prev = HERE / "preview"
+    if prev.exists():
+        shutil.rmtree(prev)
+    shutil.copytree(OUT, prev, ignore=shutil.ignore_patterns("_redirects", "_headers", "sitemap.xml", "robots.txt"))
+    css = prev / "site.css"
+    css.write_text(css.read_text(encoding="utf-8").replace("url(/assets/", "url(assets/"), encoding="utf-8")
+    for f in prev.rglob("*.html"):
+        p = "../" * (len(f.relative_to(prev).parts) - 1)
+        t = f.read_text(encoding="utf-8")
+        t = re.sub(r'href="/(#[^"]*)?"', lambda m: f'href="{p}index.html{m.group(1) or ""}"', t)
+        t = re.sub(r'href="/addons/([^"/]+)/"', rf'href="{p}addons/\1/index.html"', t)
+        t = re.sub(r'(href|src)="/(?!/)', rf'\1="{p}', t)
+        t = t.replace("url(/assets/", f"url({p}assets/")
+        t = t.replace('<meta name="description"',
+                      '<meta name="claude:search" content="A preview of the Baz Addons website: World of Warcraft addons '
+                      'shown as gold and navy cards, with a page for each addon.">\n<meta name="description"', 1)
+        f.write_text(t, encoding="utf-8")
+    print("preview at", prev)
+
+
+if __name__ == "__main__":
+    import sys
+    main()
+    if "--preview" in sys.argv:
+        make_preview()
