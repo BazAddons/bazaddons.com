@@ -25,6 +25,9 @@ GITHUB = "https://github.com/BazAddons"
 spec = importlib.util.spec_from_file_location("cfpages", ART / "cf" / "build.py")
 cf = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cf)
+spec = importlib.util.spec_from_file_location("make_art", ART / "cf" / "art" / "make_art.py")
+make_art = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(make_art)
 
 # Screenshots the page text points at on CurseForge, served from the site instead.
 LOCAL_SHOTS = {
@@ -87,10 +90,10 @@ def build_assets():
     logo = Image.open(a / "logo.webp")
     save_webp(logo, a / "logo-sm.webp", 260)
 
-    # Favicon: the B from the logo.
-    b = Image.open(ART / "logo" / "Baz-Addons-v5.png").convert("RGBA").crop((118, 92, 598, 572))
-    b.resize((64, 64), Image.LANCZOS).save(a / "favicon.png")
-    b.resize((180, 180), Image.LANCZOS).save(a / "apple-touch-icon.png")
+    # Tab and home-screen icons: the Baz Addons mark on navy.
+    mark = Image.open(ART / "gem" / "Icon.png").convert("RGB")
+    for px, name in ((32, "favicon-32.png"), (64, "favicon.png"), (180, "apple-touch-icon.png")):
+        mark.resize((px, px), Image.LANCZOS).save(a / name, optimize=True)
 
     accents = {}
     for name, repo, slug in cf.ADDONS:
@@ -101,9 +104,8 @@ def build_assets():
         sizes[f"banner-{slug}"] = save_webp(ban, a / "banners" / f"{slug}.webp")
         ban.save(a / "banners" / f"{slug}.png", optimize=True)   # for link previews
 
-    div = Image.open(ART / "cf" / "art" / "out" / "divider.png").convert("RGBA")
-    g = div.crop((div.width // 2 - 24, 0, div.width // 2 + 24, div.height))
-    g.save(a / "gem.png")
+    # The Baz Addons mark, at twice its largest on-screen size for sharp screens.
+    make_art.gem(96).save(a / "gem.png", optimize=True)
 
     shots = {}
     for url, src in LOCAL_SHOTS.items():
@@ -198,7 +200,8 @@ def page(title, desc, path, body, image="/assets/banners/baztip.png", cls=""):
 <meta property="og:image" content="{SITE}{image}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070a14">
-<link rel="icon" href="/assets/favicon.png">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+<link rel="icon" href="/assets/favicon.png" sizes="64x64">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 {FONTS}
 <link rel="stylesheet" href="/site.css">

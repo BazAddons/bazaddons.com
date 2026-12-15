@@ -174,7 +174,7 @@ a:hover { color: var(--gold-hi); }
 section { position: relative; }
 .addons, .more { padding: 40px clamp(16px, 4vw, 48px) 90px; max-width: 1240px; margin: 0 auto; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; margin-top: 30px; perspective: 1200px; }
-.grid-sm { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px; }
+.grid-sm { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; }
 .card {
   --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%;
   position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
@@ -216,7 +216,7 @@ section { position: relative; }
 .card:hover .card-more i { transform: translateX(6px); }
 .card-sm { padding: 20px 10px 16px; }
 .card-sm .card-icon { width: 72px; margin-bottom: 10px; border-radius: 10px; }
-.card-sm .card-name { font-size: 16px; }
+.card-sm .card-name { font-size: 15px; white-space: nowrap; }
 
 /* ------------------------------------------------------------ WoW FM spotlight */
 .spotlight {
@@ -331,6 +331,7 @@ td:has(.swatch) { white-space: nowrap; }
   .toc { display: none; }
   .spotlight { grid-template-columns: 1fr; margin: 20px 16px 60px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
+  .grid-sm { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }
