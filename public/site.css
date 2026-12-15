@@ -144,8 +144,8 @@ a:hover { color: var(--gold-hi); }
 .hero-logo img { width: 100%; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .6)) drop-shadow(0 0 80px rgba(232, 188, 98, .18)); }
 .hero-logo .shine, .banner .shine {
   position: absolute; inset: 0; pointer-events: none;
-  -webkit-mask: var(--mask, url(/assets/logo.webp)) center / contain no-repeat;
-  mask: var(--mask, url(/assets/logo.webp)) center / contain no-repeat;
+  -webkit-mask: var(--mask, url(/assets/logo.webp?v=b05bf0ba)) center / contain no-repeat;
+  mask: var(--mask, url(/assets/logo.webp?v=b05bf0ba)) center / contain no-repeat;
   background: linear-gradient(110deg, transparent 40%, rgba(255, 250, 225, .55) 50%, transparent 60%) no-repeat;
   background-size: 250% 100%;
   animation: shine 6s ease-in-out infinite 1.6s;

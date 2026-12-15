@@ -90,10 +90,12 @@ def build_assets():
     logo = Image.open(a / "logo.webp")
     save_webp(logo, a / "logo-sm.webp", 260)
 
-    # Tab and home-screen icons: the Baz Addons mark on navy.
+    # Tab icons: the Baz Addons gem on a transparent background.
+    for px, name in ((32, "favicon-32.png"), (64, "favicon.png")):
+        make_art.gem(px).save(a / name, optimize=True)
+    # Home-screen icon: the gem on navy, since phones fill transparency with black.
     mark = Image.open(ART / "gem" / "Icon.png").convert("RGB")
-    for px, name in ((32, "favicon-32.png"), (64, "favicon.png"), (180, "apple-touch-icon.png")):
-        mark.resize((px, px), Image.LANCZOS).save(a / name, optimize=True)
+    mark.resize((180, 180), Image.LANCZOS).save(a / "apple-touch-icon.png", optimize=True)
 
     accents = {}
     for name, repo, slug in cf.ADDONS:
@@ -395,7 +397,30 @@ def main():
         + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
         + "</urlset>\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    version_assets()
     print("built", len(urls), "pages;", "releases:", {k: (v[0] if v else None) for k, v in rel.items()})
+
+
+def version_assets():
+    """Tag every link to a local file with a short hash of that file, like
+    /assets/gem.png?v=1a2b3c4d. Browsers and Cloudflare cache assets for a week,
+    so a changed file needs a new address to show up straight away."""
+    import hashlib
+    tags = {}
+
+    def tag(path):
+        if path not in tags:
+            f = OUT / path
+            tags[path] = hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.is_file() else None
+        return tags[path]
+
+    def sub(m):
+        v = tag(m.group(2))
+        return f"{m.group(1)}/{m.group(2)}?v={v}" if v else m.group(0)
+
+    pat = re.compile(r'((?:src|href)="|url\()/((?:assets/[^"?)\s]+)|site\.css|site\.js)(?=[")])')
+    for f in [OUT / "site.css", *OUT.rglob("*.html")]:   # CSS first, so its own tag covers its tags
+        f.write_text(pat.sub(sub, f.read_text(encoding="utf-8")), encoding="utf-8")
 
 
 def make_preview():
