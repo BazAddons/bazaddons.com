@@ -159,7 +159,8 @@ a:hover { color: var(--gold-hi); }
   animation: rise 1s var(--ease) .5s both;
 }
 .hero-sub { color: var(--muted); font-size: clamp(16px, 1.6vw, 19px); margin: 0 0 34px; animation: rise 1s var(--ease) .7s both; }
-.hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.hero-cta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; width: fit-content; margin-inline: auto; }   /* equal widths, sized to the wider button */
+@media (max-width: 520px) { .hero-cta { grid-template-columns: 1fr; } }
 .hero .hero-cta { animation: rise 1s var(--ease) .9s both; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 .hero-scroll {
