@@ -385,3 +385,9 @@ html.compact-visible-area .home .hero-sub { margin-bottom: 22px; }
 html.visible-width-limited .nav { gap: 8px; }
 html.visible-width-limited .nav-links { flex-wrap: wrap; justify-content: flex-end; }
 html.visible-width-limited .nav-brand { flex: 0 1 70px; min-inline-size: 0; }
+
+/* Balance the radio card artwork and action on one line. */
+.spot-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(8px,2vw,16px);margin-top:20px}
+.spot-actions .eq{height:46px;width:100%;margin:0;align-items:center;justify-content:center;gap:clamp(2px,.75vw,5px);padding:5px clamp(6px,2vw,16px);border:1px solid #b992493e;border-radius:999px;background:#080c19a0}
+.spot-actions .eq i{width:auto;max-width:6px;flex:1 1 0;transform-origin:center}
+.spot-actions .btn{--h:46px;width:100%;min-width:0;padding-inline:6px;font-size:clamp(12px,2.8vw,15px);text-align:center}
