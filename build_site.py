@@ -259,7 +259,7 @@ def home(accents, shots):
     <h1 class="sr-only">Baz Addons</h1>
     <div class="hero-logo"><img src="/assets/logo.webp" alt="Baz Addons" width="1100" height="733" fetchpriority="high"><span class="shine" aria-hidden="true"></span></div>
     <p class="hero-lead">World of Warcraft addons that feel like they shipped with the game.</p>
-    <p class="hero-sub">New releases are for WoW Forever. The addons are free and open source. Older Retail builds, where available, are still on CurseForge.</p>
+    <p class="hero-sub">Custom-built for WoW Forever.</p>
     <div class="hero-cta">
       <a class="btn btn-gold" href="#addons">See the addons</a>
       <a class="btn btn-ghost" href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
