@@ -188,6 +188,10 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
 
 def page(title, desc, path, body, image="/assets/banners/baztip.png", cls=""):
     url = SITE + path
+    radio = (STATIC / "radio" / "schedule.json").is_file()
+    radio_bar = (STATIC / "radio-bar.html").read_text(encoding="utf-8") if radio else ""
+    radio_assets = ('<link rel="stylesheet" href="/radio.css">\n'
+                    '<script src="/radio.js" defer></script>') if radio else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -209,10 +213,11 @@ def page(title, desc, path, body, image="/assets/banners/baztip.png", cls=""):
 {FONTS}
 <link rel="stylesheet" href="/site.css">
 <script src="/site.js" defer></script>
+{radio_assets}
 </head>
 <body class="{cls}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
+<header class="nav{' radio-docked' if radio else ''}">
   <a class="nav-brand" href="/" aria-label="Baz Addons home"><img src="/assets/logo-sm.webp" alt="" width="104" height="69"></a>
   <nav class="nav-links">
     <a href="/#addons">Addons</a>
@@ -220,6 +225,7 @@ def page(title, desc, path, body, image="/assets/banners/baztip.png", cls=""):
     <a href="https://addons.wago.io/" target="_blank" rel="noopener">Wago</a>
     <a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
   </nav>
+  {radio_bar}
 </header>
 <main id="main">
 {body}
@@ -486,7 +492,7 @@ def version_assets():
         v = tag(m.group(2))
         return f"{m.group(1)}/{m.group(2)}?v={v}" if v else m.group(0)
 
-    pat = re.compile(r'((?:src|href)="|url\()/((?:assets/[^"?)\s]+)|site\.css|site\.js)(?=[")])')
+    pat = re.compile(r'((?:src|href)="|url\()/((?:assets/[^"?)\s]+)|site\.css|site\.js|radio\.css|radio\.js)(?=[")])')
     for f in [OUT / "site.css", *OUT.rglob("*.html")]:   # CSS first, so its own tag covers its tags
         f.write_text(pat.sub(sub, f.read_text(encoding="utf-8")), encoding="utf-8")
 

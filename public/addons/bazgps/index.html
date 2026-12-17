@@ -19,10 +19,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css?v=1dd92fef">
 <script src="/site.js?v=ae57f9e7" defer></script>
+<link rel="stylesheet" href="/radio.css?v=a72cafbac0">
+<script src="/radio.js?v=a72cafbac0" defer></script>
 </head>
 <body class="addon">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
+<header class="nav radio-docked">
   <a class="nav-brand" href="/" aria-label="Baz Addons home"><img src="/assets/logo-sm.webp?v=8a11cd96" alt="" width="104" height="69"></a>
   <nav class="nav-links">
     <a href="/#addons">Addons</a>
@@ -30,6 +32,16 @@
     <a href="https://addons.wago.io/" target="_blank" rel="noopener">Wago</a>
     <a href="https://github.com/BazAddons" target="_blank" rel="noopener">GitHub</a>
   </nav>
+<section class="radio-strip" id="wow-fm-radio" aria-label="WoW FM live radio" data-radio="/radio/schedule.json">
+  <button class="radio-power" type="button" disabled aria-label="Turn radio sound on" aria-pressed="false"><span aria-hidden="true">▶</span></button>
+  <label class="radio-station">
+    <span class="radio-kicker">WoW FM · <span data-dial>ON AIR</span></span>
+    <select disabled aria-label="Radio station"></select>
+  </label>
+  <div class="radio-now"><span class="radio-kicker">Now playing</span><span class="radio-track" data-now aria-live="polite">Tuning the dial…</span></div>
+  <span class="radio-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <audio preload="none" playsinline></audio>
+</section>
 </header>
 <main id="main">
 
