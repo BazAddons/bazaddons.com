@@ -399,5 +399,12 @@ html.visible-width-limited .nav-brand { flex: 0 1 70px; min-inline-size: 0; }
   html:not(.visible-width-limited) .spot-art { min-width: 0; }
   html:not(.visible-width-limited) .spot-art img { width: 100%; }
   html:not(.visible-width-limited) .spot-art .spot-desktop-actions { display: grid; }
+  .spot-desktop-actions .btn-gold {
+    box-shadow: 0 0 0 1px rgba(255, 233, 168, .65) inset, 0 -2px 0 rgba(110, 71, 20, .65) inset;
+  }
+  .spot-desktop-actions .btn-gold:hover {
+    transform: none;
+    box-shadow: 0 0 0 1px rgba(255, 233, 168, .85) inset, 0 -2px 0 rgba(110, 71, 20, .65) inset;
+  }
   .spot-desktop-actions .btn:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 5px; }
 }
