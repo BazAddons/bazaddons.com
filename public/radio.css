@@ -18,7 +18,7 @@
 /* The fixed site header owns both navigation and the radio tuner. */
 .nav.radio-docked{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;padding-bottom:8px}
 .nav.radio-docked .nav-links{justify-self:end}
-.nav.radio-docked .radio-strip{grid-column:1/-1;width:100%;margin:0 auto}
+.nav.radio-docked .radio-strip{grid-column:1/-1;width:100%;max-width:none;margin:0}
 body:has(.nav.radio-docked) main{padding-top:var(--radio-header-height,148px)}
 body:has(.nav.radio-docked) .hero{padding-top:25px;min-height:calc(100svh - var(--radio-header-height,148px))}
 body:has(.nav.radio-docked) .addon-hero{padding-top:22px}
