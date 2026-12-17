@@ -31,6 +31,27 @@
       }).catch(() => {}); // Keep the verified fallback offline or if rate-limited.
   }
 
+
+  // Some mobile browser controls can reduce the visible width without
+  // updating the layout viewport. Don't reflow in response to pinch zoom.
+  const visible = window.visualViewport;
+  if (visible && matchMedia("(pointer: coarse)").matches) {
+    const root = document.documentElement;
+    const fit = () => {
+      const limited = Math.abs(visible.scale - 1) < 0.01
+        && root.clientWidth - visible.width > 16;
+      if (limited) root.style.setProperty("--visible-width", Math.floor(visible.width) + "px");
+      else root.style.removeProperty("--visible-width");
+      root.classList.toggle("visible-width-limited", limited);
+      root.classList.toggle("compact-visible-area",
+        limited && visible.width <= 430 && visible.height <= 635);
+    };
+    visible.addEventListener("resize", fit, { passive: true });
+    window.addEventListener("resize", fit, { passive: true });
+    window.addEventListener("pageshow", fit);
+    fit();
+  }
+
   // Nav gets a glass backdrop once you scroll.
   const nav = document.querySelector(".nav");
   const onScroll = () => nav.classList.toggle("scrolled", scrollY > 30);
