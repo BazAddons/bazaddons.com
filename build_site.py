@@ -19,6 +19,7 @@ ART = ROOT / "_art"
 OUT = HERE / "public"
 STATIC = HERE / "static"
 SITE = "https://bazaddons.com"
+WAGO = "https://addons.wago.io/addons/"
 CF_AUTHOR = "https://www.curseforge.com/members/baz4k/projects"
 GITHUB = "https://github.com/BazAddons"
 
@@ -216,6 +217,7 @@ def page(title, desc, path, body, image="/assets/banners/baztip.png", cls=""):
   <nav class="nav-links">
     <a href="/#addons">Addons</a>
     <a href="{CF_AUTHOR}" target="_blank" rel="noopener">CurseForge</a>
+    <a href="/#wago">Wago</a>
     <a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
   </nav>
 </header>
@@ -225,7 +227,7 @@ def page(title, desc, path, body, image="/assets/banners/baztip.png", cls=""):
 <footer class="foot">
   <div class="divider" aria-hidden="true"><span></span><img src="/assets/gem.png" alt=""><span></span></div>
   <img class="foot-logo" src="/assets/logo-sm.webp" alt="Baz Addons" width="130" height="86" loading="lazy">
-  <p class="foot-links"><a href="/#addons">Addons</a><a href="{CF_AUTHOR}" target="_blank" rel="noopener">CurseForge</a><a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a></p>
+  <p class="foot-links"><a href="/#addons">Addons</a><a href="{CF_AUTHOR}" target="_blank" rel="noopener">CurseForge</a><a href="/#wago">Wago</a><a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a></p>
   <p class="foot-fine">World of Warcraft is a trademark of Blizzard Entertainment. Baz Addons isn't made by or affiliated with Blizzard.</p>
 </footer>
 <div class="lightbox" hidden><button class="lightbox-close" aria-label="Close">&times;</button><img alt=""></div>
@@ -251,6 +253,8 @@ def card(name, slug, tagline, col, i, small=False):
 def home(accents, shots):
     cards = "\n".join(card(n, s, cf.PAGES[n][0], accents[n], i) for i, (n, r, s) in enumerate(cf.ADDONS))
     studio = shots[next(u for u in shots if "studio-bar" in u)][0]
+    wago_rows = "".join(f'<a href="{WAGO}{slug}" target="_blank" rel="noopener">{html.escape(name)}</a>'
+                        for name, _, slug in cf.ADDONS)
     bars = "".join(f'<i style="--d:{(i * 37) % 11 / 10:.1f}s"></i>' for i in range(14))
     body = f"""
 <section class="hero">
@@ -274,6 +278,11 @@ def home(accents, shots):
   <div class="grid">
 {cards}
   </div>
+</section>
+
+<section class="wago-directory" id="wago" aria-labelledby="wago-title">
+  <h2 id="wago-title">Find us on Wago</h2>
+  <div class="wago-links">{wago_rows}</div>
 </section>
 
 <section class="spotlight">
@@ -391,6 +400,7 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
   <div class="pills reveal">{''.join(pills)}</div>
   <div class="hero-cta reveal">
     <a class="btn btn-gold" href="{cf.CF}{slug}" target="_blank" rel="noopener">Get it on CurseForge</a>
+    <a class="btn btn-ghost" href="{WAGO}{slug}" target="_blank" rel="noopener">Get it on Wago</a>
     <a class="btn btn-ghost" href="https://github.com/BazAddons/{repo}" target="_blank" rel="noopener">Source on GitHub</a>
   </div>
   {divider()}
@@ -405,6 +415,7 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
     <p class="toc-title">On this page</p>
     {toc_html}
     <a class="btn btn-gold btn-sm" href="{cf.CF}{slug}" target="_blank" rel="noopener">Download</a>
+    <a class="btn btn-ghost btn-sm" href="{WAGO}{slug}" target="_blank" rel="noopener">Wago download</a>
   </aside>
 </div>
 
