@@ -3,6 +3,34 @@
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+
+  // GitHub's "latest" pointer can lag. Compare stable, installable releases
+  // by version and never replace a newer, verified CurseForge fallback.
+  const pill = document.querySelector("[data-release-repo]");
+  if (pill) {
+    const repo = pill.dataset.releaseRepo;
+    const version = tag => /^v?(\d+)$/i.exec(tag ?? "");
+    const current = version(pill.textContent.trim());
+    fetch("https://api.github.com/repos/BazAddons/" + encodeURIComponent(repo) + "/releases?per_page=10",
+      { credentials: "omit", signal: AbortSignal.timeout(5000) })
+      .then(response => response.ok ? response.json() : null)
+      .then(releases => {
+        if (!Array.isArray(releases) || !current) return;
+        const best = releases.filter(r => !r.draft && !r.prerelease && version(r.tag_name)
+          && r.assets?.some(a => /\.zip$/i.test(a.name)))
+          .sort((a, b) => Number(version(b.tag_name)[1]) - Number(version(a.tag_name)[1]))[0];
+        if (!best || Number(version(best.tag_name)[1]) <= Number(current[1])) return;
+        const when = new Date(best.published_at);
+        pill.textContent = "v" + version(best.tag_name)[1];
+        const date = document.querySelector("[data-release-date]");
+        if (date && !Number.isNaN(when.getTime())) {
+          date.textContent = "Updated " + new Intl.DateTimeFormat("en-US", {
+            month: "long", day: "numeric", year: "numeric", timeZone: "UTC"
+          }).format(when);
+        }
+      }).catch(() => {}); // Keep the verified fallback offline or if rate-limited.
+  }
+
   // Nav gets a glass backdrop once you scroll.
   const nav = document.querySelector(".nav");
   const onScroll = () => nav.classList.toggle("scrolled", scrollY > 30);

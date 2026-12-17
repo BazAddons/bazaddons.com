@@ -250,7 +250,6 @@ section { position: relative; }
   background: rgba(255, 255, 255, .05); border: 1px solid rgba(215, 219, 231, .14); color: var(--text);
 }
 .pill-gold { color: #241604; background: linear-gradient(180deg, #ffe9a8, #d9a54a); border: 0; font-weight: 600; }
-.pill-retail { border-color: rgba(60, 140, 255, .5); color: #9cc6ff; }
 .pill-forever { border-color: rgba(198, 155, 58, .6); color: #f0d08a; }
 
 .addon-layout { max-width: 1160px; margin: 0 auto; padding: 10px 20px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 60px; }

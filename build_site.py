@@ -259,7 +259,7 @@ def home(accents, shots):
     <h1 class="sr-only">Baz Addons</h1>
     <div class="hero-logo"><img src="/assets/logo.webp" alt="Baz Addons" width="1100" height="733" fetchpriority="high"><span class="shine" aria-hidden="true"></span></div>
     <p class="hero-lead">World of Warcraft addons that feel like they shipped with the game.</p>
-    <p class="hero-sub">I make them for Retail and WoW Forever. They're free, and all the code is on GitHub.</p>
+    <p class="hero-sub">New releases are for WoW Forever. The addons are free and open source. Older Retail builds, where available, are still on CurseForge.</p>
     <div class="hero-cta">
       <a class="btn btn-gold" href="#addons">See the addons</a>
       <a class="btn btn-ghost" href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
@@ -294,25 +294,90 @@ def home(accents, shots):
   <p class="reveal">Everything is free and open source under the MIT license. If something breaks or you have an idea, open an issue on the addon's GitHub page and I'll take a look.</p>
 </section>
 """
-    return page("Baz Addons: World of Warcraft addons for Retail and WoW Forever",
-                "World of Warcraft addons for Retail and WoW Forever that look like part of the game. Free and open source.",
+    return page("Baz Addons: World of Warcraft addons for WoW Forever",
+                "World of Warcraft addons for WoW Forever that look like part of the game. Free and open source.",
                 "/", body, image="/assets/banners/wow-fm.png", cls="home")
+
+
+# Verified CurseForge builds cover cases where GitHub release data lags.
+RELEASE_FALLBACKS = {
+    "BazBags": "v082",
+    "BazBars": "v075",
+    "BazChat": "v011",
+    "BazGPS": "v017",
+    "BazLoot": "v004",
+    "BazPlates": "v006",
+    "BazQuest": "v005",
+    "BazTip": "v004",
+    "WoWFM": "v012"
+}
+GALLERY_SHOTS = {
+    "bazbags": [
+        "/assets/shots/cf-bazbags.jpg",
+        "Consumables, equipment, and crafting materials in one backpack window."
+    ],
+    "bazbars": [
+        "/assets/shots/cf-bazbars.jpg",
+        "Move and arrange your action bars alongside the rest of your UI."
+    ],
+    "bazchat": [
+        "/assets/shots/cf-bazchat.png",
+        "The General tab with timestamps, color-coded messages, and a Copy button."
+    ],
+    "bazgps": [
+        "/assets/shots/cf-bazgps.jpg",
+        "Terrain zoom in the Map & Quest Log, with native quest markers and quest details."
+    ],
+    "bazloot": [
+        "/assets/shots/cf-bazloot.png",
+        "Three stacked loot alerts, each with its own icon and item name."
+    ],
+    "bazplates": [
+        "/assets/shots/cf-bazplates.png",
+        "A gold marker and border highlight the targeted Mountain Boar."
+    ],
+    "bazquest": [
+        "/assets/shots/cf-bazquest.jpg",
+        "The Quest Journal shows overall progress and a breakdown by zone with QuestieDB."
+    ],
+    "baztip": [
+        "/assets/shots/cf-baztip.png",
+        "A Conjured Fresh Water tooltip showing its effect, required level, and auction value."
+    ]
+}
+
+
+def gallery_html(slug):
+    shot = GALLERY_SHOTS.get(slug)
+    if not shot:
+        return ""
+    src, caption = map(html.escape, shot)
+    return (f'<figure class="shot reveal"><button class="shot-open" aria-label="Enlarge {caption}">'
+            f'<img src="{src}" alt="{caption}" loading="lazy" decoding="async"></button>'
+            f'<figcaption>{caption}</figcaption></figure>')
 
 
 def addon_page(name, repo, slug, accents, sizes, shots, rel):
     tagline, hero, md_body = cf.PAGES[name]
     md = (hero + "\n\n" if hero else "") + md_body
     body = body_html(md, shots)
+    if slug in GALLERY_SHOTS:
+        i = body.find("</p>") + 4
+        body = body[:i] + "\n" + gallery_html(slug) + body[i:]
     contents = toc(body)
     first = re.sub("<[^>]+>", "", re.search(r"<p[^>]*>(.*?)</p>", body, re.S).group(1))
     w, h = sizes[f"banner-{slug}"]
     pills = []
-    if rel.get(name):
-        tag, when = rel[name]
-        pills.append(f'<span class="pill pill-gold">{html.escape(tag)}</span>')
-        pills.append(f'<span class="pill">Updated {html.escape(when)}</span>')
-    pills += ['<span class="pill pill-retail">Retail 12.1.7</span>',
-              '<span class="pill pill-forever">Forever 1.60.1</span>',
+    tag, when = rel.get(name) or ("", "")
+    match = re.fullmatch(r"v?(\d+)", tag, re.I)
+    fallback = RELEASE_FALLBACKS[repo]
+    if not match or int(match[1]) < int(fallback[1:]):
+        tag, when = fallback, "December 17, 2026"
+    else:
+        tag = "v" + match[1]
+    pills.append(f'<span class="pill pill-gold" data-release-repo="{html.escape(repo)}">{html.escape(tag)}</span>')
+    pills.append(f'<span class="pill" data-release-date>Updated {html.escape(when)}</span>')
+    pills += ['<span class="pill pill-forever">Forever 1.60.1</span>',
               '<span class="pill">MIT license</span>']
     toc_html = "".join(f'<a href="#{i}">{t}</a>' for i, t in contents)
     others = "\n".join(card(n, s, "", accents[n], k, small=True)
@@ -372,8 +437,7 @@ def main():
     OUT.mkdir()
     sizes, accents, shots = build_assets()
     rel = releases()
-    for f in STATIC.iterdir():
-        shutil.copy(f, OUT / f.name)
+    shutil.copytree(STATIC, OUT, dirs_exist_ok=True)
 
     (OUT / "index.html").write_text(home(accents, shots), encoding="utf-8")
     for name, repo, slug in cf.ADDONS:
