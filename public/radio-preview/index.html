@@ -20,12 +20,12 @@
 <link rel="stylesheet" href="/site.css?v=1dd92fef">
 <script src="/site.js?v=ae57f9e7" defer></script>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/radio-preview/radio.css">
-<script defer src="/radio-preview/radio.js"></script>
+<link rel="stylesheet" href="/radio-preview/radio.css?v=f4553c6c0f">
+<script defer src="/radio-preview/radio.js?v=f4553c6c0f"></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
+<header class="nav radio-docked">
   <a class="nav-brand" href="/" aria-label="Baz Addons home"><img src="/assets/logo-sm.webp?v=8a11cd96" alt="" width="104" height="69"></a>
   <nav class="nav-links">
     <a href="/#addons">Addons</a>
@@ -33,8 +33,6 @@
     <a href="https://addons.wago.io/" target="_blank" rel="noopener">Wago</a>
     <a href="https://github.com/BazAddons" target="_blank" rel="noopener">GitHub</a>
   </nav>
-</header>
-<main id="main">
 <section class="radio-strip" aria-label="WoW FM live radio" data-radio="/radio-preview/schedule.json">
   <button class="radio-power" type="button" disabled aria-label="Turn radio sound on" aria-pressed="false"><span aria-hidden="true">▶</span></button>
   <label class="radio-station">
@@ -44,6 +42,8 @@
   <div class="radio-now"><span class="radio-kicker">Now playing</span><span class="radio-track" data-now aria-live="polite">Tuning the dial…</span></div>
   <audio preload="none" playsinline></audio>
 </section>
+</header>
+<main id="main">
 
 <section class="hero">
   <canvas class="embers" aria-hidden="true"></canvas>

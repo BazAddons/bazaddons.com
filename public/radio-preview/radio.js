@@ -14,6 +14,17 @@
   }
   const bar = document.querySelector("[data-radio]");
   if (!bar) return;
+  const dock = bar.closest(".radio-docked");
+  if (dock) {
+    const root = document.documentElement;
+    const fit = () => {
+      const height = Math.ceil(dock.getBoundingClientRect().height);
+      root.style.setProperty("--radio-header-height", height + "px");
+      root.style.scrollPaddingTop = (height + 10) + "px";
+    };
+    if ("ResizeObserver" in window) new ResizeObserver(fit).observe(dock);
+    fit();
+  }
   const select = bar.querySelector("select"), button = bar.querySelector("button");
   const title = bar.querySelector("[data-now]"), dial = bar.querySelector("[data-dial]");
   const audio = bar.querySelector("audio");
