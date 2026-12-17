@@ -29,7 +29,7 @@
   const title = bar.querySelector("[data-now]"), dial = bar.querySelector("[data-dial]");
   const audio = bar.querySelector("audio");
   let stations, epoch, clockOffset = 0, active = false, generation = 0, source = "";
-  let initialPosition = true;
+  let initialPosition = true, scheduledTrack;
   const live = () => stationAt(stations[Number(select.value)], epoch, Date.now() + clockOffset);
   function enabled(on) {
     active = on;
@@ -51,8 +51,9 @@
     if (!active || audio.readyState < 1) return;
     const {track, offset} = live();
     if (track.url !== source || !Number.isFinite(audio.duration)) return;
-    if (force || Math.abs(audio.currentTime - offset) > 2.5) {
-      audio.currentTime = Math.min(offset, Math.max(0, audio.duration - .1));
+    const target = (track.start || 0) + offset;
+    if (force || Math.abs(audio.currentTime - target) > 2.5) {
+      audio.currentTime = Math.min(target, Math.max(0, audio.duration - .1));
     }
   }
   function update(force = false) {
@@ -63,7 +64,9 @@
     const text = track.artist ? track.title + " · " + track.artist : track.title;
     if (title.textContent !== text) title.textContent = text;
     if (!active) return;
-    if (source === track.url && !force) { seek(); return; }
+    const changedTrack = scheduledTrack !== track;
+    scheduledTrack = track;
+    if (source === track.url && !force) { seek(changedTrack); return; }
     const current = ++generation;
     source = track.url;
     initialPosition = true;
@@ -92,7 +95,7 @@
   });
   audio.addEventListener("ended", () => {
     const scheduled = live();
-    if (scheduled.track.url !== source) update();
+    if (scheduled.track.url !== source || (scheduled.track.start || 0) + scheduled.offset < audio.duration - .5) update(true);
     // MP3 encoder padding may leave a brief gap before the next clock boundary.
   });
   audio.addEventListener("error", () => {
