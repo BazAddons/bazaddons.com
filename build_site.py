@@ -286,11 +286,11 @@ def home(accents, shots):
 
 <section class="spotlight">
   <div class="spot-text reveal">
-    <p class="eyebrow">Now playing</p>
+    <p class="eyebrow">WoW FM</p>
     <h2 class="title left">Eight stations. One Azeroth.</h2>
-    <p>WoW FM is a radio you can listen to in game. 102 original songs, 24 talk shows and 16 stories, all from the point of view of people who live in Azeroth. Put it on while you fish, quest or ride across the Barrens.</p>
+    <p>Listen to eight Azeroth radio stations in the player above, or install WoW FM to take them into the game. Put it on while you fish, quest, or ride across the Barrens.</p>
     <div class="eq" aria-hidden="true">{bars}</div>
-    <a class="btn btn-gold" href="/addons/wow-fm/">Tune in</a>
+    <a class="btn btn-gold" href="/addons/wow-fm/">View the addon</a>
   </div>
   <div class="spot-art reveal"><img src="{studio}" alt="The WoW FM Studio bar" loading="lazy"></div>
 </section>
