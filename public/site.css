@@ -392,19 +392,12 @@ html.visible-width-limited .nav-brand { flex: 0 1 70px; min-inline-size: 0; }
 .spot-actions .eq i{width:auto;max-width:6px;flex:1 1 0;transform-origin:center}
 .spot-actions .btn{--h:46px;width:100%;min-width:0;padding-inline:6px;font-size:clamp(12px,2.8vw,15px);text-align:center}
 
-/* Desktop: pair the in-game radio artwork with one integrated action. */
-.spot-art .spot-desktop-cta { display: none; }
+/* Desktop: align two equal controls with the radio artwork. */
+.spot-art .spot-desktop-actions { display: none; }
 @media (min-width: 961px) {
   html:not(.visible-width-limited) .spot-text .spot-actions { display: none; }
-  html:not(.visible-width-limited) .spot-art {
-    display: flex; flex-direction: column; align-items: center; gap: 20px; min-width: 0;
-  }
-  html:not(.visible-width-limited) .spot-art .spot-desktop-cta {
-    --h: 46px; display: inline-flex; gap: 12px; padding-inline: 18px 24px;
-  }
-  .spot-desktop-cta .eq { margin: 0; height: 18px; gap: 2px; align-items: center; }
-  .spot-desktop-cta .eq i {
-    width: 2px; background: currentColor; transform-origin: center;
-  }
-  .spot-desktop-cta:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 5px; }
+  html:not(.visible-width-limited) .spot-art { min-width: 0; }
+  html:not(.visible-width-limited) .spot-art img { width: 100%; }
+  html:not(.visible-width-limited) .spot-art .spot-desktop-actions { display: grid; }
+  .spot-desktop-actions .btn:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 5px; }
 }

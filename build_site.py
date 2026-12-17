@@ -295,7 +295,10 @@ def home(accents, shots):
     </div>
   </div>
   <div class="spot-art reveal"><img src="{studio}" alt="The WoW FM Studio bar" loading="lazy">
-    <a class="btn btn-gold spot-desktop-cta" href="/addons/wow-fm/"><span class="eq" aria-hidden="true">{bars}</span><span>View the addon</span></a>
+    <div class="spot-actions spot-desktop-actions">
+      <div class="eq" aria-hidden="true">{bars}</div>
+      <a class="btn btn-gold" href="/addons/wow-fm/">View the addon</a>
+    </div>
   </div>
 </section>
 
