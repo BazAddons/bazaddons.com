@@ -1,0 +1,105 @@
+(() => {
+  const stationAt = (station, epoch, now) => {
+    const seconds = (now - epoch) / 1000;
+    let offset = ((seconds % station.total) + station.total) % station.total;
+    for (const track of station.tracks) {
+      if (offset < track.duration) return { track, offset };
+      offset -= track.duration;
+    }
+    return {track: station.tracks[0], offset: 0};
+  };
+  if (typeof module === "object" && module.exports) {
+    module.exports = stationAt;
+    return;
+  }
+  const bar = document.querySelector("[data-radio]");
+  if (!bar) return;
+  const select = bar.querySelector("select"), button = bar.querySelector("button");
+  const title = bar.querySelector("[data-now]"), dial = bar.querySelector("[data-dial]");
+  const audio = bar.querySelector("audio");
+  let stations, epoch, clockOffset = 0, active = false, generation = 0, source = "";
+  let initialPosition = true;
+  const live = () => stationAt(stations[Number(select.value)], epoch, Date.now() + clockOffset);
+  function enabled(on) {
+    active = on;
+    button.setAttribute("aria-pressed", String(on));
+    button.setAttribute("aria-label", on ? "Turn radio sound off" : "Turn radio sound on");
+    button.querySelector("[aria-hidden]").textContent = on ? "◼" : "▶";
+    bar.classList.toggle("radio-on", on);
+  }
+  function stop(message) {
+    generation++;
+    enabled(false);
+    source = "";
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+    if (message) title.textContent = message;
+  }
+  function seek(force = false) {
+    if (!active || audio.readyState < 1) return;
+    const {track, offset} = live();
+    if (track.url !== source || !Number.isFinite(audio.duration)) return;
+    if (force || Math.abs(audio.currentTime - offset) > 2.5) {
+      audio.currentTime = Math.min(offset, Math.max(0, audio.duration - .1));
+    }
+  }
+  function update(force = false) {
+    if (!stations) return;
+    const station = stations[Number(select.value)];
+    const {track} = live();
+    dial.textContent = station.dial;
+    const text = track.artist ? track.title + " · " + track.artist : track.title;
+    if (title.textContent !== text) title.textContent = text;
+    if (!active) return;
+    if (source === track.url && !force) { seek(); return; }
+    const current = ++generation;
+    source = track.url;
+    initialPosition = true;
+    audio.src = track.url;
+    // Call in the click stack to satisfy Safari's media activation policy.
+    audio.play().catch(error => {
+      if (current !== generation || !active || error.name === "AbortError") return;
+      stop("Couldn’t connect. Tap to tune in again.");
+    });
+  }
+  button.addEventListener("click", () => {
+    if (active) { stop(); return; }
+    enabled(true);
+    update(true);
+  });
+  select.addEventListener("change", () => update(true));
+  audio.addEventListener("loadedmetadata", () => {
+    if (initialPosition) { seek(true); initialPosition = false; }
+  });
+  audio.addEventListener("ended", () => {
+    const scheduled = live();
+    if (scheduled.track.url !== source) update();
+    // MP3 encoder padding may leave a brief gap before the next clock boundary.
+  });
+  audio.addEventListener("error", () => {
+    if (active && audio.error) stop("Station unavailable. Tap to retry.");
+  });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
+  window.addEventListener("pageshow", () => update());
+  const started = Date.now();
+  fetch(bar.dataset.radio, {cache:"no-cache"}).then(async response => {
+    if (!response.ok) throw Error("schedule unavailable");
+    const received = Date.now(), date = Date.parse(response.headers.get("Date") || "");
+    if (Number.isFinite(date) && !Number(response.headers.get("Age"))) {
+      clockOffset = date + 500 - (started + received) / 2;
+    }
+    const data = await response.json();
+    epoch = Date.parse(data.epoch);
+    if (!Number.isFinite(epoch) || !Array.isArray(data.stations) || !data.stations.length) throw Error("invalid schedule");
+    stations = data.stations.map(s => {
+      const tracks = s.tracks.filter(t => Number.isFinite(t.duration) && t.duration > 0 && t.url);
+      if (!tracks.length) throw Error("empty station");
+      return {...s, tracks, total: tracks.reduce((n,t) => n + t.duration, 0)};
+    });
+    stations.forEach((station, i) => select.add(new Option(station.name, i, false, station.name === "Blackrock Radio")));
+    select.disabled = button.disabled = false;
+    update();
+    setInterval(() => update(), 1000);
+  }).catch(() => { title.textContent = "Radio schedule unavailable"; });
+})();
