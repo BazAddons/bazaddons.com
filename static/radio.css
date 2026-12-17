@@ -39,3 +39,9 @@ body:has(.nav.radio-docked) .addon-hero{padding-top:22px}
 @keyframes radio-signal{0%{transform:scaleY(.22)}40%{transform:scaleY(.75)}100%{transform:scaleY(.42)}}
 @media(max-width:520px){.radio-strip{grid-template-columns:auto minmax(0,1fr) auto}.radio-now{grid-column:2}.radio-meter{grid-column:3;grid-row:1/span 2;width:35px;gap:2px}}
 @media(prefers-reduced-motion:reduce){.radio-playing .radio-meter i{animation:none;transform:scaleY(.52)}}
+
+/* Use the same station artwork as the in-game receiver. */
+.radio-choice{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:center;gap:5px;min-width:0}
+.radio-station-icon{grid-area:1/1;width:20px;height:20px;object-fit:cover;border:1px solid #b9924980;border-radius:4px}
+.radio-choice select{grid-area:1/2}
+@media(max-width:520px){.radio-choice{grid-template-columns:17px minmax(0,1fr);gap:4px}.radio-station-icon{width:17px;height:17px}}

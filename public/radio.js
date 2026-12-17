@@ -28,6 +28,8 @@
   const select = bar.querySelector("select"), button = bar.querySelector("button");
   const title = bar.querySelector("[data-now]"), dial = bar.querySelector("[data-dial]");
   const audio = bar.querySelector("audio");
+  const icon = bar.querySelector(".radio-station-icon");
+  const stationIcons = {"101.3 FM":"inv_misc_coin_01","106.7 FM":"spell_fire_fire","99.1 FM":"spell_holy_magicalsentry","1337 AM":"inv_scroll_03","92.5 FM":"inv_drink_05","95.7 FM":"spell_nature_lightning","107.9 FM":"spell_arcane_starfire","103.1 FM":"inv_misc_bone_skull_01"};
   let stations, epoch, clockOffset = 0, active = false, generation = 0, source = "";
   let initialPosition = true, scheduledTrack;
   const live = () => stationAt(stations[Number(select.value)], epoch, Date.now() + clockOffset);
@@ -61,6 +63,14 @@
     const station = stations[Number(select.value)];
     const {track} = live();
     dial.textContent = station.dial;
+    const artwork = stationIcons[station.dial];
+    if (icon) {
+      icon.hidden = !artwork;
+      if (artwork) {
+        const src = "/assets/radio-stations/" + artwork + ".jpg";
+        if (icon.getAttribute("src") !== src) icon.src = src;
+      }
+    }
     const text = track.artist ? track.title + " · " + track.artist : track.title;
     if (title.textContent !== text) title.textContent = text;
     if (!active) return;
