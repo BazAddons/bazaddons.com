@@ -36,8 +36,6 @@
   function enabled(on) {
     active = on;
     button.setAttribute("aria-pressed", String(on));
-    button.setAttribute("aria-label", on ? "Turn radio sound off" : "Turn radio sound on");
-    button.querySelector("[aria-hidden]").textContent = on ? "◼" : "▶";
     bar.classList.toggle("radio-on", on);
   }
   function stop(message) {

@@ -1,6 +1,11 @@
 /* WoW FM tuner */
 .radio-strip{display:grid;grid-template-columns:auto minmax(0,190px) minmax(0,1fr);align-items:center;gap:12px;max-width:880px;margin:0 auto;padding:8px 12px;border:1px solid #b992493e;border-radius:16px;background:linear-gradient(110deg,#1c2438,#0f1424 55%);box-shadow:0 10px 30px #0005;text-align:left;color:#eee1bd}
-.radio-power{height:38px;width:38px;border:1px solid #f3d082;border-radius:50%;background:linear-gradient(#ffe4a3,#bb8934);color:#201608;cursor:pointer;display:grid;place-items:center;font:700 14px/1 system-ui}
+.radio-power{box-sizing:border-box;height:38px;width:38px;padding:0;border:1px solid #a88a54;border-radius:50%;background:linear-gradient(180deg,#313746,#1b2231);color:#cfb783;cursor:pointer;display:grid;place-items:center;box-shadow:inset 0 1px 0 #fff1;transition:background-color .16s,border-color .16s,color .16s,box-shadow .16s,transform .12s}
+.radio-power svg{display:block;width:19px;height:19px;pointer-events:none}
+.radio-power[aria-pressed="true"]{border-color:#ffe3a5;background:linear-gradient(180deg,#fff0ba,#d7a247);color:#392509;box-shadow:inset 0 1px 0 #fff8,0 0 0 2px #e8b66030,0 0 13px #e8b66052}
+@media(hover:hover){.radio-power:hover:not(:disabled){border-color:#ffe3a5}}
+.radio-power:active:not(:disabled){transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){.radio-power{transition:none}.radio-power:active:not(:disabled){transform:none}}
 .radio-power:disabled{opacity:.5;cursor:default}
 .radio-station{min-width:0;display:grid;gap:3px}
 .radio-strip select{width:100%;min-width:0;border:0;color:#fbf0d0;background:#151c2d;font:700 14px/1.25 system-ui;border-radius:4px;padding:3px 2px}
@@ -28,7 +33,6 @@ body:has(.nav.radio-docked) .addon-hero{padding-top:22px}
 
 /* Quiet at rest; the signal meter moves only during actual playback. */
 .radio-strip{grid-template-columns:auto minmax(0,190px) minmax(0,1fr) auto;background:radial-gradient(ellipse at top left,#bd945319,transparent 46%),linear-gradient(110deg,#20293e,#111727 68%);box-shadow:inset 0 1px 0 #ffe2a424,0 9px 26px #0005}
-.radio-power:hover:not(:disabled){filter:brightness(1.1)}
 .radio-meter{display:flex;align-items:center;justify-content:center;gap:3px;width:43px;height:24px;color:#efc568}
 .radio-meter i{width:2px;height:19px;border-radius:2px;background:currentColor;opacity:.43;transform:scaleY(.22)}
 .radio-meter i:nth-child(2n){--beat:.65s;--lag:-.21s}
