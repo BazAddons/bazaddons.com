@@ -352,11 +352,6 @@ td:has(.swatch) { white-space: nowrap; }
 
 /* Wago links and download controls */
 .addon-hero .hero-cta { grid-template-columns: repeat(3, 1fr); }
-.wago-directory { max-width: 1120px; margin: 54px auto 0; padding: 0 22px; text-align: center; scroll-margin-top: 90px; }
-.wago-directory h2 { margin: 0 0 16px; }
-.wago-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; }
-.wago-links a { color: var(--gold-hi); padding: 5px 2px; }
-.wago-links a:hover, .wago-links a:focus-visible { text-decoration: underline; }
 .foot-links { flex-wrap: wrap; gap: 10px 26px; }
 @media (max-width: 700px) {
   .addon-hero .hero-cta { grid-template-columns: 1fr; }
