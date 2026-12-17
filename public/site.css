@@ -408,3 +408,23 @@ html.visible-width-limited .nav-brand { flex: 0 1 70px; min-inline-size: 0; }
   }
   .spot-desktop-actions .btn:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 5px; }
 }
+
+/* Keep the homepage catalog neutral until a card is in use. */
+#addons .card:not(:focus-visible) {
+  background: linear-gradient(180deg, var(--navy2), var(--navy) 60%, #0c1430);
+}
+@media (hover: none) {
+  #addons .card:hover:not(:focus-visible) {
+    border-color: rgba(232, 188, 98, .18);
+    box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 20px 40px rgba(0,0,0,.35);
+  }
+}
+@media (hover: hover) {
+  #addons .card:hover {
+    background: radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), linear-gradient(180deg, var(--navy2), var(--navy) 60%, #0c1430);
+  }
+}
+#addons .card:focus-visible {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--gold));
+  outline: 2px solid var(--gold-hi); outline-offset: 3px;
+}
