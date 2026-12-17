@@ -80,6 +80,13 @@
     update(true);
   });
   select.addEventListener("change", () => update(true));
+  audio.addEventListener("playing", () => bar.classList.toggle("radio-playing", active));
+  for (const event of ["pause", "waiting", "seeking", "ended", "emptied", "error"]) {
+    audio.addEventListener(event, () => bar.classList.remove("radio-playing"));
+  }
+  audio.addEventListener("seeked", () => {
+    bar.classList.toggle("radio-playing", active && !audio.paused && audio.readyState >= 3);
+  });
   audio.addEventListener("loadedmetadata", () => {
     if (initialPosition) { seek(true); initialPosition = false; }
   });
