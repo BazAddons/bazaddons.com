@@ -49,3 +49,9 @@ body:has(.nav.radio-docked) .addon-hero{padding-top:22px}
 .radio-station-icon{grid-area:1/1;width:20px;height:20px;object-fit:cover;border:1px solid #b9924980;border-radius:4px}
 .radio-choice select{grid-area:1/2}
 @media(max-width:520px){.radio-choice{grid-template-columns:17px minmax(0,1fr);gap:4px}.radio-station-icon{width:17px;height:17px}}
+
+/* Give the meter room on wide headers without stealing space from track names. */
+.nav.radio-docked .radio-meter{width:clamp(92px,13vw,250px);height:27px;gap:clamp(2px,.32vw,5px)}
+.nav.radio-docked .radio-meter i{flex:1;min-width:0;max-width:5px;height:22px}
+@media(max-width:900px){.nav.radio-docked .radio-meter i:nth-child(n+16){display:none}}
+@media(max-width:520px){.nav.radio-docked .radio-meter{width:35px;height:24px;gap:2px}.nav.radio-docked .radio-meter i{height:19px}.nav.radio-docked .radio-meter i:nth-child(n+10){display:none}}
