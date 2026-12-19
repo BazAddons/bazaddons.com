@@ -222,7 +222,7 @@ def page(title, desc, path, body, image="/assets/banners/baztip.png", cls=""):
   <nav class="nav-links">
     <a href="/#addons">Addons</a>
     <a href="{CF_AUTHOR}" target="_blank" rel="noopener">CurseForge</a>
-    <a href="https://addons.wago.io/" target="_blank" rel="noopener">Wago</a>
+    <a href="https://addons.wago.io/user/Baz4k" target="_blank" rel="noopener">Wago</a>
     <a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
   </nav>
   {radio_bar}
