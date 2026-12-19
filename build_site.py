@@ -1,6 +1,5 @@
 # Builds bazaddons.com into ./public as a plain static site.
-# Page text comes from _art/cf/build.py, so the site and the CurseForge pages
-# always say the same thing.   python build_site.py
+# Page text defaults to _art/cf/build.py unless content/<slug>.md exists.   python build_site.py
 import datetime
 import html
 import importlib.util
@@ -375,7 +374,10 @@ def gallery_html(slug):
 def addon_page(name, repo, slug, accents, sizes, shots, rel):
     tagline, hero, md_body = cf.PAGES[name]
     md = (hero + "\n\n" if hero else "") + md_body
-    if slug == "bazgps":
+    override = HERE / "content" / f"{slug}.md"
+    if override.is_file():
+        md = override.read_text(encoding="utf-8")
+    elif slug == "bazgps":
         # Keep the website intro focused on BazGPS; compatibility stays below.
         md = "BazGPS adds a waypoint arrow, compass, and smooth terrain map to the in-game map. No other addons required." + "\n\n" + md.split("\n\n", 1)[1]
     body = body_html(md, shots)
