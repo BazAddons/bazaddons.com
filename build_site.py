@@ -29,6 +29,13 @@ spec = importlib.util.spec_from_file_location("make_art", ART / "cf" / "art" / "
 make_art = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(make_art)
 
+# BazMap has its own release and description outside the shared CF builder.
+ADDONS = list(cf.ADDONS)
+if not any(slug == "bazmap" for _, _, slug in ADDONS):
+    ADDONS.insert(next(i for i, a in enumerate(ADDONS) if a[2] == "bazplates"),
+                  ("BazMap", "BazMap", "bazmap"))
+PAGES = {**cf.PAGES, "BazMap": ("From the whole world to the end of the dock.", "", "")}
+
 # Screenshots the page text points at on CurseForge, served from the site instead.
 LOCAL_SHOTS = {
     "https://media.forgecdn.net/attachments/2406/924/wowfm-studio-bar-png.png": ART / "wowfm-images" / "wowfm-studio-bar.png",
@@ -37,7 +44,7 @@ LOCAL_SHOTS = {
 }
 
 # Old WordPress addresses that no longer have a page.
-OLD_PATHS = ["bazbrokerwidget", "bazcore", "bazflightzoom", "bazmap", "bazmapportals",
+OLD_PATHS = ["bazbrokerwidget", "bazcore", "bazflightzoom", "bazmapportals",
              "baznotificationcenter", "bazwidgetdrawers", "bazwidgets", "libbazwidget"]
 
 SWATCH = {"Green": "#3fbf5f", "Amber": "#f0a830", "Red": "#e0453a", "Blue": "#3d7be0"}
@@ -98,7 +105,7 @@ def build_assets():
     mark.resize((180, 180), Image.LANCZOS).save(a / "apple-touch-icon.png", optimize=True)
 
     accents = {}
-    for name, repo, slug in cf.ADDONS:
+    for name, repo, slug in ADDONS:
         icon = Image.open(ART / "icons" / "Classic - Transparent" / "400" / f"{name}.png").convert("RGBA")
         save_webp(icon, a / "icons" / f"{slug}.webp", 256)
         accents[name] = accent(icon)
@@ -114,12 +121,15 @@ def build_assets():
         im = Image.open(src).convert("RGBA")
         name = src.stem + ".webp"
         shots[url] = ("/assets/shots/" + name, save_webp(im, a / "shots" / name, 1200))
+    for scene in ("Azeroth", "Stormwind", "Ironforge", "Windowed"):
+        src = ART / "BazMap-images" / f"BazMap-{scene}.png"
+        save_webp(Image.open(src).convert("RGB"), a / "shots" / f"bazmap-{scene.lower()}.webp", 1920, q=91)
     return sizes, accents, shots
 
 
 def releases():
     info = {}
-    for name, repo, slug in cf.ADDONS:
+    for name, repo, slug in ADDONS:
         try:
             out = subprocess.run(
                 ["gh", "api", f"repos/BazAddons/{repo}/releases/latest", "--jq", "[.tag_name,.published_at]"],
@@ -251,12 +261,12 @@ def card(name, slug, tagline, col, i, small=False):
   <span class="card-glare" aria-hidden="true"></span>
   <img class="card-icon" src="/assets/icons/{slug}.webp" alt="" width="112" height="112" loading="lazy">
   <span class="card-name">{html.escape(name)}</span>
-  {'' if small else f'<span class="card-tag">{html.escape(tagline)}</span><span class="card-more">Take a look <i aria-hidden="true">&rarr;</i></span>'}
+{'' if small else f'  <span class="card-tag">{html.escape(tagline)}</span><span class="card-more">Take a look <i aria-hidden="true">&rarr;</i></span>'}
 </a>"""
 
 
 def home(accents, shots):
-    cards = "\n".join(card(n, s, cf.PAGES[n][0], accents[n], i) for i, (n, r, s) in enumerate(cf.ADDONS))
+    cards = "\n".join(card(n, s, PAGES[n][0], accents[n], i) for i, (n, r, s) in enumerate(ADDONS))
     studio = shots[next(u for u in shots if "studio-bar" in u)][0]
     bars = "".join(f'<i style="--d:{(i * 37) % 11 / 10:.1f}s"></i>' for i in range(14))
     body = f"""
@@ -320,6 +330,7 @@ RELEASE_FALLBACKS = {
     "BazChat": "v011",
     "BazGPS": "v017",
     "BazLoot": "v004",
+    "BazMap": "v001",
     "BazPlates": "v006",
     "BazQuest": "v005",
     "BazTip": "v004",
@@ -372,7 +383,7 @@ def gallery_html(slug):
 
 
 def addon_page(name, repo, slug, accents, sizes, shots, rel):
-    tagline, hero, md_body = cf.PAGES[name]
+    tagline, hero, md_body = PAGES[name]
     md = (hero + "\n\n" if hero else "") + md_body
     override = HERE / "content" / f"{slug}.md"
     if override.is_file():
@@ -392,7 +403,7 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
     match = re.fullmatch(r"v?(\d+)", tag, re.I)
     fallback = RELEASE_FALLBACKS[repo]
     if not match or int(match[1]) < int(fallback[1:]):
-        tag, when = fallback, "December 17, 2026"
+        tag, when = fallback, "December 20, 2026" if slug == "bazmap" else "December 17, 2026"
     else:
         tag = "v" + match[1]
     pills.append(f'<span class="pill pill-gold" data-release-repo="{html.escape(repo)}">{html.escape(tag)}</span>')
@@ -401,7 +412,10 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
               '<span class="pill">MIT license</span>']
     toc_html = "".join(f'<a href="#{i}">{t}</a>' for i, t in contents)
     others = "\n".join(card(n, s, "", accents[n], k, small=True)
-                       for k, (n, r, s) in enumerate([a for a in cf.ADDONS if a[0] != name]))
+                       for k, (n, r, s) in enumerate([a for a in ADDONS if a[0] != name]))
+    alternate, provider = (WAGO + slug, "Wago")
+    if slug == "bazmap":
+        alternate, provider = (f"{GITHUB}/{repo}/releases/latest", "GitHub")
     page_body = f"""
 <section class="addon-hero" style="--accent:{accents[name]}">
   <div class="banner reveal">
@@ -411,7 +425,7 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
   <div class="pills reveal">{''.join(pills)}</div>
   <div class="hero-cta reveal">
     <a class="btn btn-gold" href="{cf.CF}{slug}" target="_blank" rel="noopener">Get it on CurseForge</a>
-    <a class="btn btn-ghost" href="{WAGO}{slug}" target="_blank" rel="noopener">Get it on Wago</a>
+    <a class="btn btn-ghost" href="{alternate}" target="_blank" rel="noopener">Get it on {provider}</a>
     <a class="btn btn-ghost" href="https://github.com/BazAddons/{repo}" target="_blank" rel="noopener">Source on GitHub</a>
   </div>
   {divider()}
@@ -426,7 +440,7 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
     <p class="toc-title">On this page</p>
     {toc_html}
     <a class="btn btn-gold btn-sm" href="{cf.CF}{slug}" target="_blank" rel="noopener">Download</a>
-    <a class="btn btn-ghost btn-sm" href="{WAGO}{slug}" target="_blank" rel="noopener">Wago download</a>
+    <a class="btn btn-ghost btn-sm" href="{alternate}" target="_blank" rel="noopener">{provider} download</a>
   </aside>
 </div>
 
@@ -459,10 +473,10 @@ def main():
     OUT.mkdir()
     sizes, accents, shots = build_assets()
     rel = releases()
-    shutil.copytree(STATIC, OUT, dirs_exist_ok=True)
+    shutil.copytree(STATIC, OUT, dirs_exist_ok=True, ignore=shutil.ignore_patterns("radio-bar.html"))
 
     (OUT / "index.html").write_text(home(accents, shots), encoding="utf-8")
-    for name, repo, slug in cf.ADDONS:
+    for name, repo, slug in ADDONS:
         d = OUT / "addons" / slug
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(addon_page(name, repo, slug, accents, sizes, shots, rel), encoding="utf-8")
@@ -476,7 +490,7 @@ def main():
         "/assets/*\n  Cache-Control: public, max-age=604800\n"
         "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n",
         encoding="utf-8")
-    urls = ["/"] + [f"/addons/{s}/" for _, _, s in cf.ADDONS]
+    urls = ["/"] + [f"/addons/{s}/" for _, _, s in ADDONS]
     today = datetime.date.today().isoformat()
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
