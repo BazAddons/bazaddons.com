@@ -45,5 +45,3 @@ Waiting for the boat at Theramore? Click the arrow in the upper right to switch 
 ## Getting started
 
 Press **M** or type `/bazmap` to open the map. **Find Me** brings you back to your character. The little map button in the bottom right opens the game's own map. Type `/bazmap settings` to change how BazMap works.
-
-![](https://raw.githubusercontent.com/BazAddons/media/main/cf/
