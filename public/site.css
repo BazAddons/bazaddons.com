@@ -69,7 +69,7 @@ a:hover { color: var(--gold-hi); }
 .nav-brand:hover img { transform: scale(1.06) rotate(-2deg); }
 .home .nav:not(.scrolled) .nav-brand { opacity: 0; pointer-events: none; }
 .nav-brand { transition: opacity .4s; }
-.nav-links { display: flex; gap: clamp(14px, 3vw, 34px); }
+.nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: clamp(14px, 3vw, 34px); }
 .nav-links a {
   position: relative; color: var(--text); font: 600 13px/1 var(--sans);
   letter-spacing: .14em; text-transform: uppercase; padding: 8px 0;
@@ -257,6 +257,8 @@ section { position: relative; }
 }
 .pill-gold { color: #241604; background: linear-gradient(180deg, #ffe9a8, #d9a54a); border: 0; font-weight: 600; }
 .pill-forever { border-color: rgba(198, 155, 58, .6); color: #f0d08a; }
+.pill-discord { color: #fff; background: #4752c4; border-color: #8792ff; font-weight: 600; }
+.pill-discord:hover, .pill-discord:focus-visible { background: #3943aa; color: #fff; text-decoration: underline; }
 
 .addon-layout { max-width: 1160px; margin: 0 auto; padding: 10px 20px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 60px; }
 .prose { max-width: 760px; }

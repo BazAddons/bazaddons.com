@@ -18,6 +18,7 @@ ART = ROOT / "_art"
 OUT = HERE / "public"
 STATIC = HERE / "static"
 SITE = "https://bazaddons.com"
+DISCORD = "https://discord.gg/ZgJMXPM2X"
 WAGO = "https://addons.wago.io/addons/"
 CF_AUTHOR = "https://www.curseforge.com/members/baz4k/projects"
 GITHUB = "https://github.com/BazAddons"
@@ -233,6 +234,7 @@ def page(title, desc, path, body, image="/assets/banners/baztip.png", cls=""):
     <a href="{CF_AUTHOR}" target="_blank" rel="noopener">CurseForge</a>
     <a href="https://addons.wago.io/user/Baz4k" target="_blank" rel="noopener">Wago</a>
     <a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
+    <a href="{DISCORD}" target="_blank" rel="noopener">Discord</a>
   </nav>
   {radio_bar}
 </header>
@@ -242,7 +244,7 @@ def page(title, desc, path, body, image="/assets/banners/baztip.png", cls=""):
 <footer class="foot">
   <div class="divider" aria-hidden="true"><span></span><img src="/assets/gem.png" alt=""><span></span></div>
   <img class="foot-logo" src="/assets/logo-sm.webp" alt="Baz Addons" width="130" height="86" loading="lazy">
-  <p class="foot-links"><a href="/#addons">Addons</a><a href="{CF_AUTHOR}" target="_blank" rel="noopener">CurseForge</a><a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a></p>
+  <p class="foot-links"><a href="/#addons">Addons</a><a href="{CF_AUTHOR}" target="_blank" rel="noopener">CurseForge</a><a href="{GITHUB}" target="_blank" rel="noopener">GitHub</a><a href="{DISCORD}" target="_blank" rel="noopener">Discord</a></p>
   <p class="foot-fine">World of Warcraft is a trademark of Blizzard Entertainment. Baz Addons isn't made by or affiliated with Blizzard.</p>
 </footer>
 <div class="lightbox" hidden><button class="lightbox-close" aria-label="Close">&times;</button><img alt=""></div>
@@ -410,6 +412,7 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
     pills.append(f'<span class="pill" data-release-date>Updated {html.escape(when)}</span>')
     pills += ['<span class="pill pill-forever">Forever 1.60.1</span>',
               '<span class="pill">MIT license</span>']
+    pills.append(f'<a class="pill pill-discord" href="{DISCORD}" target="_blank" rel="noopener">Join Discord</a>')
     toc_html = "".join(f'<a href="#{i}">{t}</a>' for i, t in contents)
     others = "\n".join(card(n, s, "", accents[n], k, small=True)
                        for k, (n, r, s) in enumerate([a for a in ADDONS if a[0] != name]))
