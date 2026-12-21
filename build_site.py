@@ -268,7 +268,7 @@ def card(name, slug, tagline, col, i, small=False):
 
 
 def home(accents, shots):
-    cards = "\n".join(card(n, s, PAGES[n][0], accents[n], i) for i, (n, r, s) in enumerate(ADDONS))
+    cards = "\n".join(card(n, s, PAGES[n][0], accents[n], i) for i, (n, r, s) in enumerate(ADDONS) if r != "WoWFM")
     studio = shots[next(u for u in shots if "studio-bar" in u)][0]
     bars = "".join(f'<i style="--d:{(i * 37) % 11 / 10:.1f}s"></i>' for i in range(14))
     body = f"""
