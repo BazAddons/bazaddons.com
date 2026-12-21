@@ -351,10 +351,6 @@ GALLERY_SHOTS = {
         "/assets/shots/cf-bazchat.png",
         "The General tab with timestamps, color-coded messages, and a Copy button."
     ],
-    "bazgps": [
-        "/assets/shots/cf-bazgps.jpg",
-        "Terrain zoom in the Map & Quest Log, with native quest markers and quest details."
-    ],
     "bazloot": [
         "/assets/shots/cf-bazloot.png",
         "Three stacked loot alerts, each with its own icon and item name."
@@ -390,9 +386,6 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
     override = HERE / "content" / f"{slug}.md"
     if override.is_file():
         md = override.read_text(encoding="utf-8")
-    elif slug == "bazgps":
-        # Keep the website intro focused on BazGPS; compatibility stays below.
-        md = "BazGPS adds a waypoint arrow, compass, and smooth terrain map to the in-game map. No other addons required." + "\n\n" + md.split("\n\n", 1)[1]
     body = body_html(md, shots)
     if slug in GALLERY_SHOTS:
         i = body.find("</p>") + 4
