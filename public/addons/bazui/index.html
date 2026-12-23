@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BazUI: One window for your character, quests and collections. | Baz Addons</title>
+<meta name="description" content="Check your gear, look up a quest reward and browse your mounts without juggling windows. BazUI brings your WoW Forever character panels together and rememb">
+<link rel="canonical" href="https://bazaddons.com/addons/bazui/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BazUI: One window for your character, quests and collections. | Baz Addons">
+<meta property="og:description" content="Check your gear, look up a quest reward and browse your mounts without juggling windows. BazUI brings your WoW Forever character panels together and rememb">
+<meta property="og:url" content="https://bazaddons.com/addons/bazui/">
+<meta property="og:image" content="https://bazaddons.com/assets/banners/bazui.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070a14">
+<link rel="icon" href="/assets/favicon-32.png?v=556db2f4" sizes="32x32">
+<link rel="icon" href="/assets/favicon.png?v=64244b25" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5b5beb45">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=8b900566">
+<script src="/site.js?v=ae57f9e7" defer></script>
+<link rel="stylesheet" href="/radio.css?v=182c39b1">
+<script src="/radio.js?v=e33298dc" defer></script>
+</head>
+<body class="addon">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav radio-docked">
+  <a class="nav-brand" href="/" aria-label="Baz Addons home"><img src="/assets/logo-sm.webp?v=8a11cd96" alt="" width="104" height="69"></a>
+  <nav class="nav-links">
+    <a href="/#addons">Addons</a>
+    <a href="https://www.curseforge.com/members/baz4k/projects" target="_blank" rel="noopener">CurseForge</a>
+    <a href="https://addons.wago.io/user/Baz4k" target="_blank" rel="noopener">Wago</a>
+    <a href="https://github.com/BazAddons" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://discord.gg/ZgJMXPM2X" target="_blank" rel="noopener">Discord</a>
+  </nav>
+  <section class="radio-strip" id="wow-fm-radio" aria-label="WoW FM live radio" data-radio="/radio/schedule.json">
+  <button class="radio-power" type="button" disabled aria-label="Radio power" aria-pressed="false" title="Radio power"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3.5v8.25M7.5 7a7.5 7.5 0 1 0 9 0"/></svg></button>
+  <label class="radio-station">
+    <span class="radio-kicker">WoW FM · <span data-dial>ON AIR</span></span>
+    <span class="radio-choice"><img class="radio-station-icon" alt="" width="20" height="20" hidden><select disabled aria-label="Radio station"></select></span>
+  </label>
+  <div class="radio-now"><span class="radio-kicker">Now playing</span><span class="radio-track" data-now aria-live="polite">Tuning the dial…</span></div>
+  <span class="radio-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <audio preload="none" playsinline></audio>
+</section>
+</header>
+<main id="main">
+
+<section class="addon-hero" style="--accent:#00526c">
+  <div class="banner reveal">
+    <img src="/assets/banners/bazui.webp?v=b7fe47e6" alt="BazUI. One window for your character, quests and collections." width="1400" height="315" fetchpriority="high">
+    <span class="shine" aria-hidden="true" style="--mask:url(/assets/banners/bazui.webp?v=b7fe47e6)"></span>
+  </div>
+  <div class="pills reveal"><span class="pill pill-gold" data-release-repo="BazUI">v002</span><span class="pill" data-release-date>Updated December 23, 2026</span><span class="pill pill-forever">Forever 1.60.1</span><span class="pill">MIT license</span><a class="pill pill-discord" href="https://discord.gg/ZgJMXPM2X" target="_blank" rel="noopener">Join Discord</a></div>
+  <div class="hero-cta reveal">
+    <a class="btn btn-gold" href="https://github.com/BazAddons/BazUI/releases/latest" target="_blank" rel="noopener">Get it on GitHub</a>
+
+    <a class="btn btn-ghost" href="https://github.com/BazAddons/BazUI" target="_blank" rel="noopener">Source on GitHub</a>
+  </div>
+  <div class="divider reveal " aria-hidden="true"><span></span><img src="/assets/gem.png?v=61b08101" alt=""><span></span></div>
+</section>
+
+<div class="addon-layout">
+  <article class="prose">
+<p class="reveal">Check your gear, look up a quest reward and browse your mounts without juggling windows. BazUI brings your WoW Forever character panels together and remembers the tab you used last.</p>
+<figure class="shot reveal"><button class="shot-open" aria-label="Enlarge The Character page shows equipped gear, your character and stats side by side."><img src="/assets/shots/bazui-character.webp?v=9fb67246" alt="The Character page shows equipped gear, your character and stats side by side." loading="lazy"></button><figcaption>The Character page shows equipped gear, your character and stats side by side.</figcaption></figure>
+<h2 class="reveal" id="get-started">Get started</h2>
+<p class="reveal">Install <strong><a href="https://www.curseforge.com/wow/addons/questiedb">QuestieDB</a></strong> alongside BazUI. Restart the game and type <button class="cmd" data-copy="/bazui"><code>/bazui</code></button> or <button class="cmd" data-copy="/bui"><code>/bui</code></button>. Drag the title bar to move the window. The copper eye beside the close button opens the default game panel.</p>
+<h2 class="reveal" id="check-your-gear">Check your gear</h2>
+<p class="reveal">Open <button class="cmd" data-copy="/bazui tab character"><code>/bazui tab character</code></button> to see your equipment, item level and durability. Hover over an item for details or drag the character model to rotate it. Use the side tabs to check reputation, skills, PvP, currency and statistics.</p>
+<h2 class="reveal" id="find-a-quest">Find a quest</h2>
+<p class="reveal">Open <button class="cmd" data-copy="/bazui tab quests"><code>/bazui tab quests</code></button> and search by zone or quest name. Pick a quest to read the objectives and compare rewards. Switch to <strong>Uncompleted</strong> to see what you missed in a zone.</p>
+<figure class="shot reveal"><button class="shot-open" aria-label="Enlarge Quest progress by zone, with the selected quest and its rewards."><img src="/assets/shots/bazui-quests.webp?v=ff0a6806" alt="Quest progress by zone, with the selected quest and its rewards." loading="lazy"></button><figcaption>Quest progress by zone, with the selected quest and its rewards.</figcaption></figure>
+<p class="reveal">If you use <a href="/addons/bazquest/">BazQuest</a>, click the book on the tracker to open the journal in BazUI.</p>
+<h2 class="reveal" id="browse-your-collections">Browse your collections</h2>
+<p class="reveal">Type <button class="cmd" data-copy="/bazui tab collections"><code>/bazui tab collections</code></button> to explore mounts, pets, toys and appearances. Filter by ownership, preview a mount or choose an equipment slot to try on a look.</p>
+<figure class="shot reveal"><button class="shot-open" aria-label="Enlarge A mount preview in the Collections tab."><img src="/assets/shots/bazui-mounts.webp?v=4663f963" alt="A mount preview in the Collections tab." loading="lazy"></button><figcaption>A mount preview in the Collections tab.</figcaption></figure>
+<h2 class="reveal" id="plan-your-next-craft">Plan your next craft</h2>
+<p class="reveal">Type <button class="cmd" data-copy="/bazui tab professions"><code>/bazui tab professions</code></button> to check skill ranks or open a profession. Search your recipes and turn on <strong>Craftable</strong> to see what you can make with your supplies.</p>
+    <p class="issue reveal">Found a bug or have an idea? <a href="https://github.com/BazAddons/BazUI/issues" target="_blank" rel="noopener">Let me know on GitHub.</a></p>
+  </article>
+  <aside class="toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <a href="#get-started">Get started</a><a href="#check-your-gear">Check your gear</a><a href="#find-a-quest">Find a quest</a><a href="#browse-your-collections">Browse your collections</a><a href="#plan-your-next-craft">Plan your next craft</a>
+    <a class="btn btn-gold btn-sm" href="https://github.com/BazAddons/BazUI/releases/latest" target="_blank" rel="noopener">Download</a>
+
+  </aside>
+</div>
+
+<section class="more">
+  <div class="divider reveal " aria-hidden="true"><span></span><img src="/assets/gem.png?v=61b08101" alt=""><span></span></div>
+  <h2 class="title reveal">More from Baz Addons</h2>
+  <div class="grid grid-sm">
+<a class="card card-sm reveal" href="/addons/bazbags/" style="--accent:#712804;--i:0">
+  <span class="card-glare" aria-hidden="true"></span>
+  <img class="card-icon" src="/assets/icons/bazbags.webp?v=b637b843" alt="" width="112" height="112" loading="lazy">
+  <span class="card-name">BazBags</span>
+
+</a>
+<a class="card card-sm reveal" href="/addons/bazbars/" style="--accent:#6e2f04;--i:1">
+  <span class="card-glare" aria-hidden="true"></span>
+  <img class="card-icon" src="/assets/icons/bazbars.webp?v=316ae6c8" alt="" width="112" height="112" loading="lazy">
+  <span class="card-name">BazBars</span>
+
+</a>
+<a class="card card-sm reveal" href="/addons/bazchat/" style="--accent:#f3ca73;--i:2">
+  <span class="card-glare" aria-hidden="true"></span>
+  <img class="card-icon" src="/assets/icons/bazchat.webp?v=62d3c765" alt="" width="112" height="112" loading="lazy">
+  <span class="card-name">BazChat</span>
+
+</a>
+<a class="card card-sm reveal" href="/addons/bazdps/" style="--accent:#00316d;--i:3">
+  <span class="card-glare" aria-hidden="true"></span>
+  <img class="card-icon" src="/assets/icons/bazdps.webp?v=e19c4407" alt="" width="112" height="112" loading="lazy">
+  <span class="card-name">BazDPS</span>
+
+</a>
+<a class="card card-sm reveal" href="/addons/bazgps/" style="--accent:#8e5110;--i:4">
+  <span class="card-glare" aria-hidden="true"></span>
+  <img class="card-icon" src="/assets/icons/bazgps.webp?v=3f084aba" alt="" width="112" height="112" loading="lazy">
+  <span class="card-name">BazGPS</span>
+
+</a>
+<a class="card card-sm reveal" href="/addons/bazloot/" style="--accent:#904c02;--i:5">
+  <span class="card-glare" aria-hidden="true"></span>
+  <img class="card-icon" src="/assets/icons/bazloot.webp?v=75077b65" alt="" width="112" height="112" loading="lazy">
+  <span class="card-name">BazLoot</span>
+
+</a>
+<a class="card card-sm reveal" href="/addons/bazmap/" style="--accent:#f1b548;--i:6">
+  <span class="card-glare" aria-hidden="true"></span>
+  <img class="card-icon" src="/assets/icons/bazmap.webp?v=0bb2038a" alt="" width="112" height="112" loading="lazy">
+  <span class="card-name">BazMap</span>
+
+</a>
+<a class="card card-sm reveal" href="/addons/bazplates/" style="--accent:#6c0a02;--i:7">
+  <span class="card-glare" aria-hidden="true"></span>
+  <img class="card-icon" src="/assets/icons/bazplates.webp?v=4abccf07" alt="" width="112" height="112" loading="lazy">
+  <span class="card-name">BazPlates</span>
+
+</a>
+<a class="card card-sm reveal" href="/addons/bazquest/" style="--accent:#8f110f;--i:8">
+  <span class="card-glare" aria-hidden="true"></span>
+  <img class="card-icon" src="/assets/icons/bazquest.webp?v=f94fac73" alt="" width="112" height="112" loading="lazy">
+  <span class="card-name">BazQuest</span>
+
+</a>
+<a class="card card-sm reveal" href="/addons/baztip/" style="--accent:#ebaa51;--i:9">
+  <span class="card-glare" aria-hidden="true"></span>
+  <img class="card-icon" src="/assets/icons/baztip.webp?v=13222e09" alt="" width="112" height="112" loading="lazy">
+  <span class="card-name">BazTip</span>
+
+</a>
+<a class="card card-sm reveal" href="/addons/wow-fm/" style="--accent:#6c1800;--i:10">
+  <span class="card-glare" aria-hidden="true"></span>
+  <img class="card-icon" src="/assets/icons/wow-fm.webp?v=4fc7b110" alt="" width="112" height="112" loading="lazy">
+  <span class="card-name">WoW FM</span>
+
+</a>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="divider" aria-hidden="true"><span></span><img src="/assets/gem.png?v=61b08101" alt=""><span></span></div>
+  <img class="foot-logo" src="/assets/logo-sm.webp?v=8a11cd96" alt="Baz Addons" width="130" height="86" loading="lazy">
+  <p class="foot-links"><a href="/#addons">Addons</a><a href="https://www.curseforge.com/members/baz4k/projects" target="_blank" rel="noopener">CurseForge</a><a href="https://github.com/BazAddons" target="_blank" rel="noopener">GitHub</a><a href="https://discord.gg/ZgJMXPM2X" target="_blank" rel="noopener">Discord</a></p>
+  <p class="foot-fine">World of Warcraft is a trademark of Blizzard Entertainment. Baz Addons isn't made by or affiliated with Blizzard.</p>
+</footer>
+<div class="lightbox" hidden><button class="lightbox-close" aria-label="Close">&times;</button><img alt=""></div>
+</body>
+</html>

@@ -30,12 +30,18 @@ spec = importlib.util.spec_from_file_location("make_art", ART / "cf" / "art" / "
 make_art = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(make_art)
 
-# BazMap has its own release and description outside the shared CF builder.
+# The website also lists projects outside the shared CurseForge builder.
+EXTRA_PAGES = {
+    "BazDPS": "See how your group performs.",
+    "BazMap": "From the whole world to the end of the dock.",
+    "BazUI": "One window for your character, quests and collections.",
+}
 ADDONS = list(cf.ADDONS)
-if not any(slug == "bazmap" for _, _, slug in ADDONS):
-    ADDONS.insert(next(i for i, a in enumerate(ADDONS) if a[2] == "bazplates"),
-                  ("BazMap", "BazMap", "bazmap"))
-PAGES = {**cf.PAGES, "BazMap": ("From the whole world to the end of the dock.", "", "")}
+for repo in EXTRA_PAGES:
+    if not any(a[1] == repo for a in ADDONS):
+        ADDONS.append((repo, repo, repo.lower()))
+ADDONS.sort(key=lambda a: a[2])
+PAGES = {**cf.PAGES, **{name: (line, "", "") for name, line in EXTRA_PAGES.items()}}
 
 # Screenshots the page text points at on CurseForge, served from the site instead.
 LOCAL_SHOTS = {
@@ -125,6 +131,9 @@ def build_assets():
     for scene in ("Azeroth", "Stormwind", "Ironforge", "Windowed"):
         src = ART / "BazMap-images" / f"BazMap-{scene}.png"
         save_webp(Image.open(src).convert("RGB"), a / "shots" / f"bazmap-{scene.lower()}.webp", 1920, q=91)
+    for scene in ("Character", "Quests", "Mounts"):
+        src = ART / "cf" / "BazUI-gallery" / f"{scene}.jpg"
+        save_webp(Image.open(src).convert("RGB"), a / "shots" / f"bazui-{scene.lower()}.webp", 1920, q=91)
     return sizes, accents, shots
 
 
@@ -330,12 +339,14 @@ RELEASE_FALLBACKS = {
     "BazBags": "v082",
     "BazBars": "v075",
     "BazChat": "v011",
+    "BazDPS": "v001",
     "BazGPS": "v017",
     "BazLoot": "v004",
     "BazMap": "v001",
     "BazPlates": "v006",
     "BazQuest": "v005",
     "BazTip": "v004",
+    "BazUI": "v002",
     "WoWFM": "v012"
 }
 GALLERY_SHOTS = {
@@ -398,7 +409,9 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
     match = re.fullmatch(r"v?(\d+)", tag, re.I)
     fallback = RELEASE_FALLBACKS[repo]
     if not match or int(match[1]) < int(fallback[1:]):
-        tag, when = fallback, "December 20, 2026" if slug == "bazmap" else "December 17, 2026"
+        tag = fallback
+        when = {"bazmap": "December 20, 2026", "bazui": "December 23, 2026",
+                "bazdps": "December 23, 2026"}.get(slug, "December 17, 2026")
     else:
         tag = "v" + match[1]
     pills.append(f'<span class="pill pill-gold" data-release-repo="{html.escape(repo)}">{html.escape(tag)}</span>')
@@ -409,9 +422,13 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
     toc_html = "".join(f'<a href="#{i}">{t}</a>' for i, t in contents)
     others = "\n".join(card(n, s, "", accents[n], k, small=True)
                        for k, (n, r, s) in enumerate([a for a in ADDONS if a[0] != name]))
+    primary, store = cf.CF + slug, "CurseForge"
     alternate, provider = (WAGO + slug, "Wago")
     if slug == "bazmap":
         alternate, provider = (f"{GITHUB}/{repo}/releases/latest", "GitHub")
+    if slug in ("bazui", "bazdps"):
+        primary, store = f"{GITHUB}/{repo}/releases/latest", "GitHub"
+        alternate = None
     page_body = f"""
 <section class="addon-hero" style="--accent:{accents[name]}">
   <div class="banner reveal">
@@ -420,8 +437,8 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
   </div>
   <div class="pills reveal">{''.join(pills)}</div>
   <div class="hero-cta reveal">
-    <a class="btn btn-gold" href="{cf.CF}{slug}" target="_blank" rel="noopener">Get it on CurseForge</a>
-    <a class="btn btn-ghost" href="{alternate}" target="_blank" rel="noopener">Get it on {provider}</a>
+    <a class="btn btn-gold" href="{primary}" target="_blank" rel="noopener">Get it on {store}</a>
+{f'    <a class="btn btn-ghost" href="{alternate}" target="_blank" rel="noopener">Get it on {provider}</a>' if alternate else ''}
     <a class="btn btn-ghost" href="https://github.com/BazAddons/{repo}" target="_blank" rel="noopener">Source on GitHub</a>
   </div>
   {divider()}
@@ -435,8 +452,8 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
   <aside class="toc" aria-label="On this page">
     <p class="toc-title">On this page</p>
     {toc_html}
-    <a class="btn btn-gold btn-sm" href="{cf.CF}{slug}" target="_blank" rel="noopener">Download</a>
-    <a class="btn btn-ghost btn-sm" href="{alternate}" target="_blank" rel="noopener">{provider} download</a>
+    <a class="btn btn-gold btn-sm" href="{primary}" target="_blank" rel="noopener">Download</a>
+{f'    <a class="btn btn-ghost btn-sm" href="{alternate}" target="_blank" rel="noopener">{provider} download</a>' if alternate else ''}
   </aside>
 </div>
 

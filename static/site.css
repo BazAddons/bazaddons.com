@@ -178,9 +178,10 @@ section { position: relative; }
 @media (min-width: 1027px) {
   .addons .card:last-child:nth-child(3n + 1) { grid-column: 2; }
 }
-.grid-sm { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 12px; }
+.grid-sm { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; --columns: 6; }
+.grid-sm .card { flex: 0 0 calc((100% + 12px) / var(--columns) - 12px); }
 @media (max-width: 1130px) {
-  .grid-sm { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-sm { --columns: 3; }
 }
 .card {
   --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%;
@@ -347,8 +348,7 @@ td:has(.swatch) { white-space: nowrap; }
   .nav-links a { font-size: 11px; letter-spacing: .1em; }
   .nav-brand img { width: 70px; }
   .grid { grid-template-columns: 1fr; }
-  .grid-sm { grid-template-columns: repeat(2, 1fr); }
-  .grid-sm .card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 6px); }
+  .grid-sm { --columns: 2; }
 }
 
 /* ------------------------------------------------------------ less motion */

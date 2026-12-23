@@ -17,12 +17,14 @@
 <link rel="icon" href="/assets/favicon.png?v=64244b25" sizes="64x64">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5b5beb45">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=03dc0141">
+<link rel="stylesheet" href="/site.css?v=8b900566">
 <script src="/site.js?v=ae57f9e7" defer></script>
+<link rel="stylesheet" href="/radio.css?v=182c39b1">
+<script src="/radio.js?v=e33298dc" defer></script>
 </head>
 <body class="lost-page">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
+<header class="nav radio-docked">
   <a class="nav-brand" href="/" aria-label="Baz Addons home"><img src="/assets/logo-sm.webp?v=8a11cd96" alt="" width="104" height="69"></a>
   <nav class="nav-links">
     <a href="/#addons">Addons</a>
@@ -31,6 +33,16 @@
     <a href="https://github.com/BazAddons" target="_blank" rel="noopener">GitHub</a>
     <a href="https://discord.gg/ZgJMXPM2X" target="_blank" rel="noopener">Discord</a>
   </nav>
+  <section class="radio-strip" id="wow-fm-radio" aria-label="WoW FM live radio" data-radio="/radio/schedule.json">
+  <button class="radio-power" type="button" disabled aria-label="Radio power" aria-pressed="false" title="Radio power"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3.5v8.25M7.5 7a7.5 7.5 0 1 0 9 0"/></svg></button>
+  <label class="radio-station">
+    <span class="radio-kicker">WoW FM · <span data-dial>ON AIR</span></span>
+    <span class="radio-choice"><img class="radio-station-icon" alt="" width="20" height="20" hidden><select disabled aria-label="Radio station"></select></span>
+  </label>
+  <div class="radio-now"><span class="radio-kicker">Now playing</span><span class="radio-track" data-now aria-live="polite">Tuning the dial…</span></div>
+  <span class="radio-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <audio preload="none" playsinline></audio>
+</section>
 </header>
 <main id="main">
 
