@@ -342,7 +342,7 @@ RELEASE_FALLBACKS = {
     "BazDPS": "v001",
     "BazGPS": "v017",
     "BazLoot": "v004",
-    "BazMap": "v001",
+    "BazMap": "v007",
     "BazPlates": "v006",
     "BazQuest": "v005",
     "BazTip": "v004",
@@ -410,7 +410,7 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
     fallback = RELEASE_FALLBACKS[repo]
     if not match or int(match[1]) < int(fallback[1:]):
         tag = fallback
-        when = {"bazmap": "December 20, 2026", "bazui": "December 23, 2026",
+        when = {"bazmap": "December 23, 2026", "bazui": "December 23, 2026",
                 "bazdps": "December 23, 2026"}.get(slug, "December 17, 2026")
     else:
         tag = "v" + match[1]
@@ -439,6 +439,7 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
   <div class="hero-cta reveal">
     <a class="btn btn-gold" href="{primary}" target="_blank" rel="noopener">Get it on {store}</a>
 {f'    <a class="btn btn-ghost" href="{alternate}" target="_blank" rel="noopener">Get it on {provider}</a>' if alternate else ''}
+{'<a class="btn btn-ghost" href="#optional-hd-maps">HD Maps</a>' if slug == "bazmap" else ''}
     <a class="btn btn-ghost" href="https://github.com/BazAddons/{repo}" target="_blank" rel="noopener">Source on GitHub</a>
   </div>
   {divider()}

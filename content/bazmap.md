@@ -1,8 +1,18 @@
 Open BazMap in WoW Forever and zoom all the way out. You can see Kalimdor and the Eastern Kingdoms together, with the **animated Maelstrom** swirling between them. Leave the map open for a minute and you'll see boats and zeppelins making their way across the ocean.
 
-**532 MB download · 1.07 GB installed**
+Install [BazMap SD Maps](https://www.curseforge.com/wow/addons/bazmap-sd-maps) alongside BazMap. Keep both enabled, even if you add HD maps.
 
-BazMap comes with all 6,004 terrain tiles. You don’t need any other addons.
+## Optional HD maps
+
+For sharper terrain when you zoom in, add BazMap HD Maps for WoW Forever. The download is one ZIP file. Allow about 14 GB of free space for the ZIP and the 8.71 GB installed folder.
+
+<a class="btn btn-gold" href="https://downloads.bazaddons.com/BazMapHD-v001-forever.zip">Download HD Maps (5.22 GB)</a>
+
+1. Close WoW and extract the ZIP.
+2. Move the extracted `BazMapHD` folder into `_forever_/Interface/AddOns/`, alongside `BazMap` and `BazMapSD`. The file `BazMapHD.toc` should be directly inside `BazMapHD`.
+3. Start WoW, enable **BazMap HD Maps** in the AddOns list and zoom in to see the extra detail.
+
+[SHA-256 checksum](https://downloads.bazaddons.com/BazMapHD-v001-forever.zip.sha256) for HD Maps v001 (optional)
 
 ![Azeroth and the Maelstrom](/assets/shots/bazmap-azeroth.webp)
 
