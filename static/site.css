@@ -360,10 +360,10 @@ td:has(.swatch) { white-space: nowrap; }
 }
 
 /* Wago links and download controls */
-.addon-hero .hero-cta { grid-template-columns: repeat(3, 1fr); }
+.addon-hero .hero-cta { grid-auto-flow: column; grid-auto-columns: 1fr; grid-template-columns: none; }
 .foot-links { flex-wrap: wrap; gap: 10px 26px; }
 @media (max-width: 700px) {
-  .addon-hero .hero-cta { grid-template-columns: 1fr; }
+  .addon-hero .hero-cta { grid-auto-flow: row; grid-template-columns: 1fr; }
 }
 @media (max-width: 390px) {
   .nav-links { gap: 9px; }
