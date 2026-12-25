@@ -1,0 +1,13 @@
+name = "bazaddons-com"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-15"
+
+[[d1_databases]]
+binding = "IDEAS"
+database_name = "bazaddons-ideas-preview"
+database_id = "2bb6b0a2-294e-437a-bb65-52fd5b37f19f"
+
+[[env.production.d1_databases]]
+binding = "IDEAS"
+database_name = "bazaddons-ideas"
+database_id = "8259902d-6481-489b-a0f1-864b143709ba"

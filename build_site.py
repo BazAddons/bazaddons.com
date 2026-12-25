@@ -10,6 +10,7 @@ import shutil
 import subprocess
 
 import markdown
+from board_template import board_body
 from PIL import Image
 
 HERE = pathlib.Path(__file__).parent
@@ -425,6 +426,7 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
     pills += ['<span class="pill pill-forever">Forever 1.60.1</span>',
               '<span class="pill">MIT license</span>']
     pills.append(f'<a class="pill pill-discord" href="{DISCORD}" target="_blank" rel="noopener">Join Discord</a>')
+    pills.append(f'<a class="pill pill-forever" href="/addons/{slug}/ideas/">Feature ideas &amp; voting</a>')
     toc_html = "".join(f'<a href="#{i}">{t}</a>' for i, t in contents)
     others = "\n".join(card(n, s, "", accents[n], k, small=True)
                        for k, (n, r, s) in enumerate([a for a in ADDONS if a[0] != name]))
@@ -456,7 +458,7 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
 <div class="addon-layout">
   <article class="prose">
 {body}
-    <p class="issue reveal">Found a bug or have an idea? <a href="https://github.com/BazAddons/{repo}/issues" target="_blank" rel="noopener">Let me know on GitHub.</a></p>
+    <p class="issue reveal"><a href="/addons/{slug}/ideas/">Suggest a feature or upvote ideas</a> · Found a bug? <a href="https://github.com/BazAddons/{repo}/issues" target="_blank" rel="noopener">Let me know on GitHub.</a></p>
   </article>
   <aside class="toc" aria-label="On this page">
     <p class="toc-title">On this page</p>
@@ -489,6 +491,17 @@ def not_found():
     return page("Page not found | Baz Addons", "That page isn't here anymore.", "/404", body, cls="lost-page")
 
 
+def write_board(name, repo, slug):
+    path = f"/addons/{slug}/ideas/"
+    body = board_body(name, repo, slug, ADDONS, divider)
+    output = page(f"{name} Feature Ideas | Baz Addons", f"Suggest features and vote on ideas for {name}.",
+                  path, body, image=f"/assets/banners/{slug}.png", cls="ideas-page")
+    assets = '<link rel="stylesheet" href="/ideas.css">\n<script src="/ideas.js" defer></script>'
+    dest = OUT / path.strip("/")
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / "index.html").write_text(output.replace("</head>", assets + "</head>"), encoding="utf-8")
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -499,6 +512,7 @@ def main():
 
     (OUT / "index.html").write_text(home(accents, shots), encoding="utf-8")
     for name, repo, slug in ADDONS:
+        write_board(name, repo, slug)
         d = OUT / "addons" / slug
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(addon_page(name, repo, slug, accents, sizes, shots, rel), encoding="utf-8")
@@ -513,6 +527,7 @@ def main():
         "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n",
         encoding="utf-8")
     urls = ["/"] + [f"/addons/{s}/" for _, _, s in ADDONS]
+    urls += [f"/addons/{s}/ideas/" for _, _, s in ADDONS]
     today = datetime.date.today().isoformat()
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -540,7 +555,7 @@ def version_assets():
         v = tag(m.group(2))
         return f"{m.group(1)}/{m.group(2)}?v={v}" if v else m.group(0)
 
-    pat = re.compile(r'((?:src|href)="|url\()/((?:assets/[^"?)\s]+)|site\.css|site\.js|radio\.css|radio\.js)(?=[")])')
+    pat = re.compile(r'((?:src|href)="|url\()/((?:assets/[^"?)\s]+)|site\.css|site\.js|radio\.css|radio\.js|ideas\.css|ideas\.js)(?=[")])')
     for f in [OUT / "site.css", *OUT.rglob("*.html")]:   # CSS first, so its own tag covers its tags
         f.write_text(pat.sub(sub, f.read_text(encoding="utf-8")), encoding="utf-8")
 
