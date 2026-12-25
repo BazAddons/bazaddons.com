@@ -13,6 +13,9 @@
 .board-grid>* {min-width:0}
 .board h2 { font-size:23px }
 .board-tools {margin:18px 0;gap:10px}
+.board-tools :is(input,select) {height:3.2em}
+.board-tools input {flex:1 1 0}
+.board .board-tools select {flex:none;min-width:9.5em;max-width:none}
 .board :is(input,textarea,select) { font:inherit;font-size:15px;color:var(--text);background:#090f21;border:1px solid #364267;border-radius:10px;padding:11px 13px;min-width:0}
 .board select {cursor:pointer;max-width:52%}
 .board :is(input,textarea) {width:100%;line-height:1.5}
@@ -54,9 +57,12 @@ button.upvote:before {content:"";width:10px;height:10px;border-left:3px solid;bo
  .compose,.idea {padding:17px}
  .idea {gap:13px}
  .upvote {min-width:48px}
- .board-tools select {flex:0 0 126px;max-width:46%;padding-inline:8px}
  .board-top {gap:6px}
  .board-top select {max-width:45%}
  .board-title p {font-size:15px}
  .compose {scroll-margin-top:45px}
+}
+@media(max-width:360px){
+ .board-tools {flex-direction:column;align-items:stretch}
+ .board-tools input {flex:none}
 }
