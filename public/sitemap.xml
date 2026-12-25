@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bazaddons.com/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://bazaddons.com/addons/bazbags/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://bazaddons.com/addons/bazbars/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://bazaddons.com/addons/bazchat/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://bazaddons.com/addons/bazdps/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://bazaddons.com/addons/bazgps/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://bazaddons.com/addons/bazloot/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://bazaddons.com/addons/bazmap/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://bazaddons.com/addons/bazplates/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://bazaddons.com/addons/bazquest/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://bazaddons.com/addons/baztip/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://bazaddons.com/addons/bazui/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://bazaddons.com/addons/wow-fm/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://bazaddons.com/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://bazaddons.com/addons/bazbags/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://bazaddons.com/addons/bazbars/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://bazaddons.com/addons/bazchat/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://bazaddons.com/addons/bazdps/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://bazaddons.com/addons/bazfish/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://bazaddons.com/addons/bazgps/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://bazaddons.com/addons/bazloot/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://bazaddons.com/addons/bazmap/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://bazaddons.com/addons/bazplates/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://bazaddons.com/addons/bazquest/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://bazaddons.com/addons/baztip/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://bazaddons.com/addons/bazui/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://bazaddons.com/addons/wow-fm/</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>

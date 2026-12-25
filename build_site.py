@@ -33,6 +33,7 @@ spec.loader.exec_module(make_art)
 # The website also lists projects outside the shared CurseForge builder.
 EXTRA_PAGES = {
     "BazDPS": "See how your group performs.",
+    "BazFish": "Cast a line. Keep a fishing journal.",
     "BazMap": "From the whole world to the end of the dock.",
     "BazUI": "One window for your character, quests and collections.",
 }
@@ -134,6 +135,10 @@ def build_assets():
     for scene in ("Character", "Quests", "Mounts"):
         src = ART / "cf" / "BazUI-gallery" / f"{scene}.jpg"
         save_webp(Image.open(src).convert("RGB"), a / "shots" / f"bazui-{scene.lower()}.webp", 1920, q=91)
+    for scene in ("Local catches", "Lifetime haul", "Compact mode"):
+        src = ART / "cf" / "BazFish" / f"{scene}.png"
+        key = scene.lower().replace(" ", "-")
+        save_webp(Image.open(src).convert("RGB"), a / "shots" / f"bazfish-{key}.webp", 1200, q=91)
     return sizes, accents, shots
 
 
@@ -340,6 +345,7 @@ RELEASE_FALLBACKS = {
     "BazBars": "v075",
     "BazChat": "v011",
     "BazDPS": "v001",
+    "BazFish": "v001",
     "BazGPS": "v017",
     "BazLoot": "v004",
     "BazMap": "v007",
@@ -411,7 +417,7 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
     if not match or int(match[1]) < int(fallback[1:]):
         tag = fallback
         when = {"bazmap": "December 23, 2026", "bazui": "December 24, 2026",
-                "bazdps": "December 23, 2026"}.get(slug, "December 17, 2026")
+                "bazfish": "December 25, 2026", "bazdps": "December 23, 2026"}.get(slug, "December 17, 2026")
     else:
         tag = "v" + match[1]
     pills.append(f'<span class="pill pill-gold" data-release-repo="{html.escape(repo)}">{html.escape(tag)}</span>')
@@ -426,6 +432,8 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
     alternate, provider = (WAGO + slug, "Wago")
     if slug in ("bazmap", "bazui"):
         alternate, provider = (f"{GITHUB}/{repo}/releases/latest", "GitHub")
+    if slug == "bazfish":
+        alternate = None
     if slug == "bazdps":
         primary, store = f"{GITHUB}/{repo}/releases/latest", "GitHub"
         alternate = None
