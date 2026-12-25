@@ -33,3 +33,32 @@ assert.equal((await row(a)).voted,0);
 await request("",vote,"bazfish",403);
 await request("",null,"unknown",404);
 console.log("Duplicate protection, cross-board isolation, two browsers and undo passed.");
+
+const complete = {action:"complete",id,status:"open"};
+const forged = "__Host-baz_owner="+crypto.randomUUID();
+for (const action of ["complete","reopen","delete","restore","logout"]) {
+  await request(a+"; "+forged,{...complete,action},"bazfish",403);
+}
+await request("",{action:"login",ticket:Math.floor(Date.now()/1000)+"."+"0".repeat(32)+"."+"A".repeat(512)},"bazfish",403);
+console.log("Forged owner cookie and signature rejected.");
+if (process.env.LOCAL_BOARD_TICKET) {
+  const login={action:"login",ticket:process.env.LOCAL_BOARD_TICKET};
+  const [owner]=await request("",login);
+  assert.match(owner,/^__Host-baz_owner=/);
+  await request("",login,"bazfish",403);
+  await request(owner,complete,"bazdps",409);
+  await request(owner,complete);
+  await request(a,vote);
+  assert.equal((await row(b)).votes,1);
+  await request(owner,{action:"delete",id,status:"shipped"});
+  assert.equal(await row(a),undefined);
+  assert.equal((await row(owner)).status,"hidden");
+  await request(owner,{action:"restore",id,status:"hidden"});
+  assert.equal((await row(a)).status,"shipped");
+  await request(owner,{action:"reopen",id,status:"shipped"});
+  assert.equal((await row(a)).status,"open");
+  await request(owner,{action:"logout"});
+  await request(owner,complete,"bazfish",403);
+  await request("",login,"bazfish",403);
+  console.log("Owner login, isolation, completion, vote freeze, trash, restore, reopen, logout and replay checks passed.");
+}

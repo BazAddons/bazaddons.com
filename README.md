@@ -14,12 +14,10 @@ Each addon links to /addons/<slug>/ideas/. When adding an addon, include its slu
 
 Run `npx wrangler d1 migrations apply IDEAS --local`, then `npx wrangler pages dev public --port 8796`. In another terminal run `node tests/ideas.mjs`. The integration test adds local sample posts.
 
-Posts are public immediately. To moderate, open the production D1 console and inspect the matching addon and ID. Set status to open, planned, building, shipped or hidden. Shipped ideas stop accepting votes. Hidden ideas disappear without losing their history.
+Posts are public immediately. Run `tools/Manage-Ideas.ps1` from the owner's Windows account to open the BazFish board, then switch addons using the dropdown. Mark complete freezes voting. Reopen resumes voting. Delete moves an idea to owner-only Trash. Restore preserves its previous status and votes unless another idea has taken the title.
 
-```sql
-SELECT id, title, status FROM ideas WHERE addon='bazfish' ORDER BY id DESC;
--- Replace 0 with the verified ID before running the update.
-UPDATE ideas SET status='planned' WHERE addon='bazfish' AND id=0;
-```
+The launcher signs a 90-second single-use ticket with a non-exportable Windows CNG key. Only the public key is deployed. The ticket travels in the URL fragment and is removed on load. Sign out to invalidate the current eight-hour browser session. Anyone using the unlocked Windows profile or active browser session can moderate. To move PCs, provision a new signing key, replace ownerPublicKey in the function, deploy and clear owner_sessions in D1. Protect deployment and database access separately.
+
+Run `tools/Manage-Ideas.ps1 -LocalTest` with local Wrangler running for signed integration tests. Local tickets are bound to the local origin.
 
 Each browser gets a random HttpOnly cookie. Clearing it loses vote history on that browser. Only hashes of voter IDs are stored. Hourly network limits allow six submission attempts and 180 vote actions. The database stores salted hourly network hashes and prunes expired limits on new activity.
