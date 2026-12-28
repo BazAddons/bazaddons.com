@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Booty Bay Beats",
+    "dial": "101.3 FM",
+    "genre": "Hip hop & R&B",
+    "icon": "inv_misc_coin_01",
+    "tag": "wow-fm-stations-v017",
+    "file": "WoWFM_BootyBayBeats.zip",
+    "bytes": 114791531,
+    "sha256": "7b8fa00ff2d3d4a77059a4a56589bd391bf7314ec2817bd720ed3aa1c645fe8b"
+  },
+  {
+    "name": "Blackrock Radio",
+    "dial": "106.7 FM",
+    "genre": "Rock & metal",
+    "icon": "spell_fire_fire",
+    "tag": "wow-fm-stations-v017",
+    "file": "WoWFM_BlackrockRadio.zip",
+    "bytes": 144335550,
+    "sha256": "0aec5ffc37eb522d6409b2015729f0d8dad2536e6abef864c06a4e1cf3c00b16"
+  },
+  {
+    "name": "Stormwind Hits",
+    "dial": "99.1 FM",
+    "genre": "Pop & dance",
+    "icon": "spell_holy_magicalsentry",
+    "tag": "wow-fm-stations-v017",
+    "file": "WoWFM_StormwindHits.zip",
+    "bytes": 97738202,
+    "sha256": "64f4ba27a1f69c36338fdbeb952e6249a8ae1148ec1ce47b08b494dd1816571f"
+  },
+  {
+    "name": "Trade Chat AM",
+    "dial": "1337 AM",
+    "genre": "Talk & comedy",
+    "icon": "inv_scroll_03",
+    "tag": "wow-fm-stations-v017",
+    "file": "WoWFM_TradeChatAM.zip",
+    "bytes": 27839003,
+    "sha256": "8445bc7798dd44adbdda1d1a69bd122983dcb658a4bd887d7fbfe9e3120464a3"
+  },
+  {
+    "name": "The Lion's Rest",
+    "dial": "92.5 FM",
+    "genre": "Folk & acoustic",
+    "icon": "inv_drink_05",
+    "tag": "wow-fm-stations-v017",
+    "file": "WoWFM_TheLionsRest.zip",
+    "bytes": 101401885,
+    "sha256": "67504e84cd9db4a3779a7cc23fef85b64d4302e81bc8aad8dc5e982646cdc006"
+  },
+  {
+    "name": "Spiritwalker Radio",
+    "dial": "95.7 FM",
+    "genre": "Soul & blues",
+    "icon": "spell_nature_lightning",
+    "tag": "wow-fm-stations-v017",
+    "file": "WoWFM_SpiritwalkerRadio.zip",
+    "bytes": 92465740,
+    "sha256": "e896ebf390a9e971b5c3761f53ea1fa3190085e747ac2f40616c488ddeb003f6"
+  },
+  {
+    "name": "Netherwave",
+    "dial": "107.9 FM",
+    "genre": "Electronic",
+    "icon": "spell_arcane_starfire",
+    "tag": "wow-fm-stations-v017",
+    "file": "WoWFM_Netherwave.zip",
+    "bytes": 72987185,
+    "sha256": "ea084dc6cf8f3c9a102a8e99c0acb4a58d47c5b278f5aa5e73d0b0e165f6b510"
+  },
+  {
+    "name": "Graveyard Shift",
+    "dial": "103.1 FM",
+    "genre": "Darkwave",
+    "icon": "inv_misc_bone_skull_01",
+    "tag": "wow-fm-stations-v017",
+    "file": "WoWFM_GraveyardShift.zip",
+    "bytes": 89539178,
+    "sha256": "3a201676e4d14e9014293a3adaaa2197fa991076af87b1e418e4acc1c33563a2"
+  }
+]

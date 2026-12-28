@@ -217,6 +217,8 @@ def page(title, desc, path, body, image="/assets/banners/baztip.png", cls=""):
     radio_bar = (STATIC / "radio-bar.html").read_text(encoding="utf-8") if radio else ""
     radio_assets = ('<link rel="stylesheet" href="/radio.css">\n'
                     '<script src="/radio.js" defer></script>') if radio else ""
+    if path == "/addons/wow-fm/":
+        radio_assets += '\n<link rel="stylesheet" href="/assets/stations.css">'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -317,13 +319,13 @@ def home(accents, shots):
     <p>Listen to eight Azeroth radio stations in the player above, or install WoW FM to take them into the game. Put it on while you fish, quest, or ride across the Barrens.</p>
     <div class="spot-actions">
       <div class="eq" aria-hidden="true">{bars}</div>
-      <a class="btn btn-gold" href="/addons/wow-fm/">View the addon</a>
+      <a class="btn btn-gold" href="/addons/wow-fm/#station-downloads">Station downloads</a>
     </div>
   </div>
   <div class="spot-art reveal"><img src="{studio}" alt="The WoW FM Studio bar" loading="lazy">
     <div class="spot-actions spot-desktop-actions">
       <div class="eq" aria-hidden="true">{bars}</div>
-      <a class="btn btn-gold" href="/addons/wow-fm/">View the addon</a>
+      <a class="btn btn-gold" href="/addons/wow-fm/#station-downloads">Station downloads</a>
     </div>
   </div>
 </section>
@@ -354,7 +356,7 @@ RELEASE_FALLBACKS = {
     "BazQuest": "v005",
     "BazTip": "v004",
     "BazUI": "v003",
-    "WoWFM": "v012"
+    "WoWFM": "v017"
 }
 GALLERY_SHOTS = {
     "bazbags": [
@@ -398,6 +400,22 @@ def gallery_html(slug):
             f'<figcaption>{caption}</figcaption></figure>')
 
 
+def station_downloads():
+    packs = json.loads((HERE / "content/wow-fm-stations.json").read_text(encoding="utf-8"))
+    links = []
+    for pack in packs:
+        url = f"{GITHUB}/bazaddons.com/releases/download/{pack['tag']}/{pack['file']}"
+        name = html.escape(pack['name'])
+        size = f"{pack['bytes'] / 1048576:.1f} MiB"
+        links.append(f"""<a class="station-zip" href="{url}" aria-label="Download {name} ZIP, {size}">
+  <img src="/assets/radio-stations/{pack['icon']}.jpg" width="42" height="42" alt="">
+  <span><strong>{name}</strong><small>{html.escape(pack['dial'])} · {html.escape(pack['genre'])}</small></span>
+  <span class="zip-action"><b>↓ ZIP</b><small>{size}</small></span>
+</a>""")
+    return '<div class="station-list">' + "\n".join(links) + '</div>'
+
+
+
 def addon_page(name, repo, slug, accents, sizes, shots, rel):
     tagline, hero, md_body = PAGES[name]
     md = (hero + "\n\n" if hero else "") + md_body
@@ -405,6 +423,8 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
     if override.is_file():
         md = override.read_text(encoding="utf-8")
     body = body_html(md, shots)
+    if slug == "wow-fm":
+        body = body.replace("<!-- station-downloads -->", station_downloads())
     if slug in GALLERY_SHOTS:
         i = body.find("</p>") + 4
         body = body[:i] + "\n" + gallery_html(slug) + body[i:]
@@ -417,7 +437,7 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
     fallback = RELEASE_FALLBACKS[repo]
     if not match or int(match[1]) < int(fallback[1:]):
         tag = fallback
-        when = {"bazmap": "December 23, 2026", "bazui": "December 24, 2026",
+        when = {"wow-fm": "December 28, 2026", "bazmap": "December 23, 2026", "bazui": "December 24, 2026",
                 "bazfish": "December 25, 2026", "bazdps": "December 23, 2026"}.get(slug, "December 17, 2026")
     else:
         tag = "v" + match[1]
@@ -434,6 +454,8 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
     alternate, provider = (WAGO + slug, "Wago")
     if slug in ("bazmap", "bazui"):
         alternate, provider = (f"{GITHUB}/{repo}/releases/latest", "GitHub")
+    if slug == "wow-fm":
+        alternate = None
     if slug == "bazfish":
         alternate = None
     if slug == "bazdps":
@@ -447,7 +469,7 @@ def addon_page(name, repo, slug, accents, sizes, shots, rel):
   </div>
   <div class="pills reveal">{''.join(pills)}</div>
   <div class="hero-cta reveal">
-    <a class="btn btn-gold" href="{primary}" target="_blank" rel="noopener">Get it on {store}</a>
+    <a class="btn btn-gold" href="{primary}" target="_blank" rel="noopener">{'Get the receiver' if slug == 'wow-fm' else 'Get it on ' + store}</a>{'<a class="btn btn-ghost" href="#station-downloads">Station ZIPs</a>' if slug == "wow-fm" else ''}
 {f'    <a class="btn btn-ghost" href="{alternate}" target="_blank" rel="noopener">Get it on {provider}</a>' if alternate else ''}
 {'<a class="btn btn-ghost" href="#optional-hd-maps">HD Maps</a>' if slug == "bazmap" else ''}
 {f'    <a class="btn btn-ghost" href="https://github.com/BazAddons/{repo}" target="_blank" rel="noopener">Source on GitHub</a>' if store != 'GitHub' and provider != 'GitHub' else ''}

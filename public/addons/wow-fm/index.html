@@ -21,6 +21,7 @@
 <script src="/site.js?v=ae57f9e7" defer></script>
 <link rel="stylesheet" href="/radio.css?v=182c39b1">
 <script src="/radio.js?v=e33298dc" defer></script>
+<link rel="stylesheet" href="/assets/stations.css?v=9b98e623">
 </head>
 <body class="addon">
 <a class="skip" href="#main">Skip to content</a>
@@ -51,10 +52,11 @@
     <img src="/assets/banners/wow-fm.webp?v=80c79f43" alt="WoW FM. Eight stations. One Azeroth." width="1400" height="315" fetchpriority="high">
     <span class="shine" aria-hidden="true" style="--mask:url(/assets/banners/wow-fm.webp?v=80c79f43)"></span>
   </div>
-  <div class="pills reveal"><span class="pill pill-gold" data-release-repo="WoWFM">v015</span><span class="pill" data-release-date>Updated December 21, 2026</span><span class="pill pill-forever">Forever 1.60.1</span><span class="pill">MIT license</span><a class="pill pill-discord" href="https://discord.gg/ZgJMXPM2X" target="_blank" rel="noopener">Join Discord</a><a class="pill pill-forever" href="/addons/wow-fm/ideas/">Feature ideas &amp; voting</a></div>
+  <div class="pills reveal"><span class="pill pill-gold" data-release-repo="WoWFM">v017</span><span class="pill" data-release-date>Updated December 28, 2026</span><span class="pill pill-forever">Forever 1.60.1</span><span class="pill">MIT license</span><a class="pill pill-discord" href="https://discord.gg/ZgJMXPM2X" target="_blank" rel="noopener">Join Discord</a><a class="pill pill-forever" href="/addons/wow-fm/ideas/">Feature ideas &amp; voting</a></div>
   <div class="hero-cta reveal">
-    <a class="btn btn-gold" href="https://www.curseforge.com/wow/addons/wow-fm" target="_blank" rel="noopener">Get it on CurseForge</a>
-    <a class="btn btn-ghost" href="https://addons.wago.io/addons/wow-fm" target="_blank" rel="noopener">Get it on Wago</a>
+    <a class="btn btn-gold" href="https://www.curseforge.com/wow/addons/wow-fm" target="_blank" rel="noopener">Get the receiver</a><a class="btn btn-ghost" href="#station-downloads">Station ZIPs</a>
+
+
     <a class="btn btn-ghost" href="https://github.com/BazAddons/WoWFM" target="_blank" rel="noopener">Source on GitHub</a>
   </div>
   <div class="divider reveal " aria-hidden="true"><span></span><img src="/assets/gem.png?v=61b08101" alt=""><span></span></div>
@@ -65,70 +67,51 @@
 <figure class="shot reveal"><button class="shot-open" aria-label="Enlarge Studio Bar"><img src="/assets/shots/wowfm-studio-bar.webp?v=455327ce" alt="Studio Bar" loading="lazy"></button><figcaption>Studio Bar</figcaption></figure>
 <p class="reveal">On Booty Bay Beats, Copper Jack has a story about his morning commute. Over on Blackrock Radio, a dwarf has fallen for an Ironforge auctioneer. And on Trade Chat AM, somebody needs to explain why a mechanical chicken is holding up the Deeprun Tram.</p>
 <p class="reveal">WoW FM is a radio you can listen to in game, on WoW Forever. Put it on while you fish, quest or ride across the Barrens. Every song, call-in and commercial is from the point of view of someone who lives in Azeroth.</p>
-<div class="stats reveal"><div class="stat"><span class="stat-n" data-count="102">102</span><span class="stat-l">original songs</span></div><div class="stat"><span class="stat-n" data-count="24">24</span><span class="stat-l">talk shows</span></div><div class="stat"><span class="stat-n" data-count="16">16</span><span class="stat-l">stories</span></div><div class="stat"><span class="stat-n" data-count="8">8</span><span class="stat-l">stations</span></div></div>
-<p class="reveal">That's 6 hours and 27 minutes of music. Click the Studio bar to open the drawer, where you'll find the host, the tuning dial and your station presets.</p>
+<h2 class="reveal" id="station-downloads">Station downloads</h2>
+<p class="reveal">Install the <a href="https://www.curseforge.com/wow/addons/wow-fm">WoW FM receiver</a> first. Each station is a separate addon. Choose one or mix as many as you like.</p>
+<div class="station-list"><a class="station-zip" href="https://github.com/BazAddons/bazaddons.com/releases/download/wow-fm-stations-v017/WoWFM_BootyBayBeats.zip" aria-label="Download Booty Bay Beats ZIP, 109.5 MiB">
+  <img src="/assets/radio-stations/inv_misc_coin_01.jpg?v=00cc592a" width="42" height="42" alt="">
+  <span><strong>Booty Bay Beats</strong><small>101.3 FM · Hip hop &amp; R&amp;B</small></span>
+  <span class="zip-action"><b>↓ ZIP</b><small>109.5 MiB</small></span>
+</a>
+<a class="station-zip" href="https://github.com/BazAddons/bazaddons.com/releases/download/wow-fm-stations-v017/WoWFM_BlackrockRadio.zip" aria-label="Download Blackrock Radio ZIP, 137.6 MiB">
+  <img src="/assets/radio-stations/spell_fire_fire.jpg?v=bf6731bb" width="42" height="42" alt="">
+  <span><strong>Blackrock Radio</strong><small>106.7 FM · Rock &amp; metal</small></span>
+  <span class="zip-action"><b>↓ ZIP</b><small>137.6 MiB</small></span>
+</a>
+<a class="station-zip" href="https://github.com/BazAddons/bazaddons.com/releases/download/wow-fm-stations-v017/WoWFM_StormwindHits.zip" aria-label="Download Stormwind Hits ZIP, 93.2 MiB">
+  <img src="/assets/radio-stations/spell_holy_magicalsentry.jpg?v=ddcc3627" width="42" height="42" alt="">
+  <span><strong>Stormwind Hits</strong><small>99.1 FM · Pop &amp; dance</small></span>
+  <span class="zip-action"><b>↓ ZIP</b><small>93.2 MiB</small></span>
+</a>
+<a class="station-zip" href="https://github.com/BazAddons/bazaddons.com/releases/download/wow-fm-stations-v017/WoWFM_TradeChatAM.zip" aria-label="Download Trade Chat AM ZIP, 26.5 MiB">
+  <img src="/assets/radio-stations/inv_scroll_03.jpg?v=f70e4a98" width="42" height="42" alt="">
+  <span><strong>Trade Chat AM</strong><small>1337 AM · Talk &amp; comedy</small></span>
+  <span class="zip-action"><b>↓ ZIP</b><small>26.5 MiB</small></span>
+</a>
+<a class="station-zip" href="https://github.com/BazAddons/bazaddons.com/releases/download/wow-fm-stations-v017/WoWFM_TheLionsRest.zip" aria-label="Download The Lion&#x27;s Rest ZIP, 96.7 MiB">
+  <img src="/assets/radio-stations/inv_drink_05.jpg?v=9656c4d6" width="42" height="42" alt="">
+  <span><strong>The Lion&#x27;s Rest</strong><small>92.5 FM · Folk &amp; acoustic</small></span>
+  <span class="zip-action"><b>↓ ZIP</b><small>96.7 MiB</small></span>
+</a>
+<a class="station-zip" href="https://github.com/BazAddons/bazaddons.com/releases/download/wow-fm-stations-v017/WoWFM_SpiritwalkerRadio.zip" aria-label="Download Spiritwalker Radio ZIP, 88.2 MiB">
+  <img src="/assets/radio-stations/spell_nature_lightning.jpg?v=af6bbc50" width="42" height="42" alt="">
+  <span><strong>Spiritwalker Radio</strong><small>95.7 FM · Soul &amp; blues</small></span>
+  <span class="zip-action"><b>↓ ZIP</b><small>88.2 MiB</small></span>
+</a>
+<a class="station-zip" href="https://github.com/BazAddons/bazaddons.com/releases/download/wow-fm-stations-v017/WoWFM_Netherwave.zip" aria-label="Download Netherwave ZIP, 69.6 MiB">
+  <img src="/assets/radio-stations/spell_arcane_starfire.jpg?v=1a2d7725" width="42" height="42" alt="">
+  <span><strong>Netherwave</strong><small>107.9 FM · Electronic</small></span>
+  <span class="zip-action"><b>↓ ZIP</b><small>69.6 MiB</small></span>
+</a>
+<a class="station-zip" href="https://github.com/BazAddons/bazaddons.com/releases/download/wow-fm-stations-v017/WoWFM_GraveyardShift.zip" aria-label="Download Graveyard Shift ZIP, 85.4 MiB">
+  <img src="/assets/radio-stations/inv_misc_bone_skull_01.jpg?v=e7fc7dec" width="42" height="42" alt="">
+  <span><strong>Graveyard Shift</strong><small>103.1 FM · Darkwave</small></span>
+  <span class="zip-action"><b>↓ ZIP</b><small>85.4 MiB</small></span>
+</a></div>
+
+<p class="reveal">With WoW closed, extract each ZIP into <code>_forever_/Interface/AddOns</code>. The station folders should sit beside <code>WoWFM</code>. Restart the game, enable the addons and type <button class="cmd" data-copy="/wowfm"><code>/wowfm</code></button>.</p>
 <figure class="shot reveal"><button class="shot-open" aria-label="Enlarge Studio Drawer"><img src="/assets/shots/wowfm-drawer.webp?v=e33b5d1f" alt="Studio Drawer" loading="lazy"></button><figcaption>Studio Drawer</figcaption></figure>
-<h2 class="reveal" id="on-the-dial">On the dial</h2>
-<div class="table-wrap reveal"><table>
-<thead>
-<tr>
-<th>Preset</th>
-<th>Station</th>
-<th>Frequency</th>
-<th>What's playing</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td><strong>Booty Bay Beats</strong></td>
-<td>101.3 FM</td>
-<td>Hip hop and R&amp;B</td>
-</tr>
-<tr>
-<td>2</td>
-<td><strong>Blackrock Radio</strong></td>
-<td>106.7 FM</td>
-<td>Rock and metal</td>
-</tr>
-<tr>
-<td>3</td>
-<td><strong>Stormwind Hits</strong></td>
-<td>99.1 FM</td>
-<td>Pop and dance</td>
-</tr>
-<tr>
-<td>4</td>
-<td><strong>Trade Chat AM</strong></td>
-<td>1337 AM</td>
-<td>Talk and comedy</td>
-</tr>
-<tr>
-<td>5</td>
-<td><strong>The Lion's Rest</strong></td>
-<td>92.5 FM</td>
-<td>Folk and acoustic</td>
-</tr>
-<tr>
-<td>6</td>
-<td><strong>Spiritwalker Radio</strong></td>
-<td>95.7 FM</td>
-<td>Soul and blues</td>
-</tr>
-<tr>
-<td>7</td>
-<td><strong>Netherwave</strong></td>
-<td>107.9 FM</td>
-<td>Electronic</td>
-</tr>
-<tr>
-<td>8</td>
-<td><strong>Graveyard Shift</strong></td>
-<td>103.1 FM</td>
-<td>Darkwave</td>
-</tr>
-</tbody>
-</table></div>
 <h2 class="reveal" id="getting-started">Getting started</h2>
 <p class="reveal">Type <button class="cmd" data-copy="/wowfm"><code>/wowfm</code></button> to open the radio. Pick a station, turn it up, and close the panel when you're ready to go. The music keeps playing.</p>
 <p class="reveal">You can search for a song by its name, the artist or a line you remember, and save the ones you want to hear again. Pick a few stations you like and shuffle their music together. If you want a story, try <button class="cmd" data-copy="/wowfm stories 16"><code>/wowfm stories 16</code></button> and follow Biscuit and the Tram across three stations. When you need the screen space, switch to the mini receiver.</p>
@@ -172,7 +155,7 @@
 </tbody>
 </table></div>
 <h2 class="reveal" id="installing-and-sound">Installing and sound</h2>
-<p class="reveal">Install it with the game closed. If you're installing by hand, put the WoWFM folder in Interface/AddOns. Every recording is in the download, so there's no streaming account or outside player to deal with.</p>
+<p class="reveal">If a station is missing, check that its folder contains a .toc file directly inside it. For example, look for <code>WoWFM_BlackrockRadio.toc</code> inside <code>WoWFM_BlackrockRadio</code>. Each station plays from its own files, so you don’t need a streaming account.</p>
 <p class="reveal">WoW FM plays on the Music channel by default. Power the radio off and your old music settings come back. You can also play it on Master, Sound Effects, Ambience or Dialog, and on those the radio's knob changes the game's volume for that channel. If you don't want it playing in the background, you can turn that off in the receiver settings.</p>
 <p class="reveal">Heads up: some songs and shows have adult humor and strong language.</p>
 <h2 class="reveal" id="credits">Credits</h2>
@@ -181,9 +164,9 @@
   </article>
   <aside class="toc" aria-label="On this page">
     <p class="toc-title">On this page</p>
-    <a href="#on-the-dial">On the dial</a><a href="#getting-started">Getting started</a><a href="#quick-controls">Quick controls</a><a href="#installing-and-sound">Installing and sound</a><a href="#credits">Credits</a>
+    <a href="#station-downloads">Station downloads</a><a href="#getting-started">Getting started</a><a href="#quick-controls">Quick controls</a><a href="#installing-and-sound">Installing and sound</a><a href="#credits">Credits</a>
     <a class="btn btn-gold btn-sm" href="https://www.curseforge.com/wow/addons/wow-fm" target="_blank" rel="noopener">Download</a>
-    <a class="btn btn-ghost btn-sm" href="https://addons.wago.io/addons/wow-fm" target="_blank" rel="noopener">Wago download</a>
+
   </aside>
 </div>
 
